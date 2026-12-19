@@ -784,6 +784,122 @@ button:active:not(:disabled){transform:scale(.965)}
 .diagBtn{margin-top:12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
 .diagOut{margin-top:8px}
 </style>
+<style id="mine13">
+/* Wärme */
+.heat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.heat .ico{width:13px;height:13px}
+.heat.h0{color:#9fdcb9;background:#81c5a11a}.heat.h1{color:#f2cf7a;background:#f2cf7a1a}.heat.h2{color:#ff9d84;background:#e0604a22}
+.dev .who .heat{margin-top:4px}
+.dev.tap{cursor:pointer;border-radius:14px;transition:background .2s}.dev.tap:hover{background:#ffffff06}
+.dev.tap:after{content:"›";color:var(--dim);font-size:20px;margin-left:6px}
+/* Gäste: schlanke Ansicht */
+.guestPanel{display:none;margin-top:var(--g);padding:20px var(--pad)}
+body.guestMode .guestPanel{display:block}
+body.guestMode #powerCard,body.guestMode #cpCard,body.guestMode #moneyCard,body.guestMode .below.duo,body.guestMode .lower,body.guestMode .exercise,body.guestMode #teamCard,body.guestMode .hero .moneyMini{display:none!important}
+body.guestMode .fsTabs [data-fs="3"],body.guestMode .fsTabs [data-fs="4"]{display:none}
+body.guestMode .fsTabs{grid-template-columns:repeat(2,1fr)!important}
+.gStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.gStats>div{padding:12px;border-radius:14px;background:#00000030;border:1px solid #ffffff0d;min-width:0}
+.gStats span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--muted)}
+.gStats b{display:block;margin-top:4px;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gActs{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}.gActs button{height:54px;font-size:16px}
+#gExt[aria-pressed=true]{background:linear-gradient(180deg,#ff9b7a,#d4453a);border-color:#ffb39c;color:#2a0f0a}
+#gLeave{margin-top:12px;font-size:13px}
+/* Gerät steuern */
+.dcHead b{font-size:18px}
+.dcStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.dcStats>div{padding:10px 12px;border-radius:12px;background:#00000030;border:1px solid #ffffff0d;min-width:0}
+.dcStats span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.dcStats b{display:block;margin-top:3px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcStages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.dcStages button{height:46px;border-radius:13px;background:linear-gradient(180deg,#2d2a26,#262320);border:1px solid #ffffff12}
+.dcStages button[aria-pressed=true]{background:linear-gradient(180deg,#f0a07a,#d9785a);border-color:#f6b18f;color:#2a160d}
+#dcFollow[aria-pressed=true]{border-color:#81c5a1;color:#bfe8cf}
+#devctl .rowActions{gap:10px}
+/* Team-Karte: nur im Vollbild am PC */
+.teamCard{display:none}
+.fs .fsP[data-p="1"] .teamCard{display:flex;flex-direction:column;padding:16px 18px}
+.teamCard .cardHead{margin-bottom:10px}
+#teamList{display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.tm{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:#00000028;border:1px solid #ffffff0b;cursor:pointer;transition:background .2s,border-color .2s}
+.tm:hover{border-color:#e58b6544}.tm.on{border-color:#81c5a133}
+.tIco{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff0a;color:#e9a07c}.tIco .ico{width:16px;height:16px}
+.tm b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:#e8dfd3}
+.tm .stg{font-size:11.5px;color:var(--dim);min-width:64px;text-align:right}
+@media(min-width:601px){
+ .fs .fsP[data-p="1"]{grid-template-columns:1.25fr 1fr!important;grid-template-rows:auto minmax(0,1fr)!important}
+ .fs .fsP[data-p="1"] .hero{grid-row:1;grid-column:1}
+ .fs .fsP[data-p="1"] .chart{grid-row:2;grid-column:1}
+ .fs .fsP[data-p="1"] #powerCard,.fs .fsP[data-p="1"] .guestPanel{grid-row:1;grid-column:2}
+ .fs .fsP[data-p="1"] .teamCard{grid-row:2;grid-column:2}
+ body.guestMode.fs .fsP[data-p="1"] .guestPanel{display:block}
+}
+@media(max-width:600px){
+ .gStats{grid-template-columns:1fr 1fr}
+ .fs .guestPanel{padding:14px}.fs .gStats{margin:10px 0}
+ .dcStats{grid-template-columns:1fr 1fr}
+}
+</style>
+<style id="mine13b">
+.gStats b .heat,.dcStats b .heat{text-transform:none;letter-spacing:0;display:inline-flex;font-size:13px;margin:0;color:inherit}
+.gStats span.heat,.dcStats span.heat{display:inline-flex}
+.gStats b .heat.h0,.dcStats b .heat.h0{color:#9fdcb9}.gStats b .heat.h1,.dcStats b .heat.h1{color:#f2cf7a}.gStats b .heat.h2,.dcStats b .heat.h2{color:#ff9d84}
+@media(min-width:601px){
+ .fs .fsP[data-p="1"] #powerCard{display:flex;flex-direction:column}
+ .fs .fsP[data-p="1"] .profiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+ .fs .fsP[data-p="1"] .profiles button{min-height:64px;padding:12px 14px}
+ .fs .fsP[data-p="1"] .profiles button b{font-size:16px}.fs .fsP[data-p="1"] .profiles button span{font-size:12px}
+ .fs .fsP[data-p="1"] .coreChips{margin-top:12px}
+}
+@media(max-width:600px){.fs .fsP[data-p="1"] .teamCard{display:none!important}}
+</style>
+<style id="mine14">
+.hostIdle{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#00000028;border:1px solid #ffffff0d;cursor:pointer}
+.hostIdle span{display:flex;flex-direction:column;min-width:0}.hostIdle b{font-size:14px}.hostIdle small{font-size:12px;color:var(--dim)}
+body.guestMode .hostIdle{display:none}
+#errBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:120;padding:10px 14px;border-radius:12px;background:#4a1d16;border:1px solid #e0604a;color:#ffd9cf;font-size:13px;box-shadow:0 10px 30px #0008}
+dialog.fallbackOpen{position:fixed;inset:0;margin:auto;z-index:100;max-height:90vh;overflow:auto;box-shadow:0 0 0 100vmax #000a}
+#fsApp{height:100vh;height:100dvh}
+.fs .fsP[data-p="1"] .hostIdle{margin-top:8px;padding:8px 10px}
+@media(max-width:600px){.fs .hostIdle small{display:none}}
+.fsP.t1 .hostIdle small{display:none}
+
+/* v15: großer Bildschirm */
+.heroTicker{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:7px 12px;border:1px solid #d977572e;border-radius:11px;background:#1a120e99;font-size:12.5px;max-width:560px;overflow:hidden;white-space:nowrap}
+.heroTicker .tkL{color:#efb08c;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.heroTicker code{font-family:ui-monospace,Menlo,monospace;color:#b9ada4;overflow:hidden;text-overflow:ellipsis}.heroTicker code b{color:#ffb489}
+.heroTicker em{font-style:normal;color:#8d817a;margin-left:auto}
+.heroTicker.flash{animation:tkf 1.2s ease}@keyframes tkf{0%{box-shadow:0 0 0 0 #ff9d6a88;border-color:#ff9d6a}100%{box-shadow:0 0 0 14px #ff9d6a00}}
+.bigCode{display:grid;justify-items:center;gap:3px;margin:4px 0 12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#2a1a12,#1a1310);border:1px solid #d977574d}
+.bigCode span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#efb08c}
+.bigCode b{font:700 34px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#fff3ea}
+.bigCode small{color:#9d918a;font-size:12px;text-align:center}
+#codeJoinBox{margin:4px 0 14px}#codeJoinBox label{display:block;font-size:13px;margin-bottom:6px;color:#d8ccc4}
+#codeJoinBox .together{display:flex;gap:8px}#codeIn{flex:1;min-width:0;font:600 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:12px;border-radius:12px;background:#120d0b;border:1px solid #ffffff24;color:#fff}
+#codeIn::placeholder{font-size:16px;letter-spacing:.04em;font-weight:500;color:#6f655f}
+#codeIn:focus{outline:2px solid #e08a5f;border-color:transparent}
+#sum{font-variant-numeric:tabular-nums}
+@media(min-width:1500px){
+ body:not(.fs) .wrap{width:min(1640px,100% - 112px)}
+ body:not(.fs) #home:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--g);align-items:start}
+ body:not(.fs) #home>*{grid-column:1/-1;min-width:0}
+ body:not(.fs) #home>#powerCard{grid-column:1;margin-top:var(--g)}
+ body:not(.fs) #home>#cpCard{grid-column:2;margin-top:var(--g)}
+ body:not(.fs) .hero .big{font-size:clamp(96px,7vw,132px)}
+ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 18% 12%,#d9775722,transparent 70%),radial-gradient(35% 40% at 88% 70%,#7c4dff14,transparent 70%),radial-gradient(30% 30% at 60% 0%,#ffb48914,transparent 70%);animation:aur 26s ease-in-out infinite alternate}
+}
+@keyframes aur{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+#teamInvite{display:flex;gap:18px;align-items:center;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#2a1a1299,#15100d99);border:1px dashed #d9775766}
+#teamInvite canvas{width:132px;height:132px;border-radius:12px;flex:none;image-rendering:pixelated}
+#teamInvite span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#efb08c}
+#teamInvite b{display:block;font:700 34px/1.15 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#fff3ea;margin:2px 0 6px}
+#teamInvite p{margin:0;color:#a3978f;font-size:13px;line-height:1.45}#teamInvite em{font-style:normal;color:#e8dcd3}
+.tsHead{margin:14px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8d817a}
+.tm.off{opacity:.55}
+@media(min-width:1500px){body.fs .fsPages{width:min(1720px,100% - 96px)}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-Bitcoin" viewBox="0 0 24 24"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></symbol><symbol id="i-Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol id="i-BrainCircuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-ClipboardPaste" viewBox="0 0 24 24"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-FlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="i-Gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-Image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol><symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-Maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-Minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-MonitorSmartphone" viewBox="0 0 24 24"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-QrCode" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-Settings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-Square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="i-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-Unplug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
@@ -883,13 +999,20 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="moneyMini" id="moneyMini" title="Rechnerischer Wert eurer Hashes, ka Guthaben"><span>Wert eurer Arbeit</span><b id="mmEur">–</b><small id="mmSats"></small><em id="mmDay" title="Rechnet die KI aus der aktuellen Leistung, dem Netz und dem Kurs">≈ – pro Tag</em></div>
 <div class="actions"><button id="start" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-Play"></use></svg>Mining starten</button><button data-pair class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-QrCode"></use></svg>Gerät verbinden</button></div>
 </div>
+<div class="heroTicker" id="heroTicker" hidden></div>
 <div class="metrics m4">
 <div><span><svg class="ico" aria-hidden="true"><use href="#i-Timer"></use></svg>Ø 1 Minute</span><strong id="avg1">0 H/s</strong><small id="avg1n">0 Hashes/Min.</small></div>
 <div><span><svg class="ico" aria-hidden="true"><use href="#i-Timer"></use></svg>Ø 5 Minuten</span><strong id="avg5">0 H/s</strong><small id="avg5n">0 Hashes/Min.</small></div>
-<div><span><svg class="ico" aria-hidden="true"><use href="#i-Boxes"></use></svg>Hashes gesamt</span><strong id="sum">0</strong><small>Spitze <b id="peak">0 H/s</b></small></div>
+<div><span><svg class="ico" aria-hidden="true"><use href="#i-Boxes"></use></svg>Hashes gesamt</span><strong id="sum">0</strong><small>Gespeichert <b id="lifeSum">0</b><b id="peak" hidden>0 H/s</b></small></div>
 <div><span><svg class="ico" aria-hidden="true"><use href="#i-MonitorSmartphone"></use></svg>Geräte</span><strong id="count">1</strong><small id="activeN">0 rechnen</small></div>
 </div>
 </div>
+<article class="card guestPanel" id="guestPanel">
+<div class="cardHead"><h2 id="gHost">Gesteuert vom Hauptgerät</h2><span class="badge ok">Im Team</span></div>
+<div class="gStats"><div><span>Hashrate</span><b id="gRate">0 H/s</b></div><div><span>Hashes</span><b id="gHashes">0</b></div><div><span>Stufe</span><b id="gStage">–</b></div><div><span>Wärme</span><b id="gHeat"></b></div></div>
+<div class="gActs"><button class="primary" id="gStart">Starten</button><button class="secondary" id="gExt" aria-pressed="false"><span>Extrem 🔥</span></button></div>
+<button class="link" id="gLeave">Team verlassen</button>
+</article>
 <article class="card power" id="powerCard">
 <div class="cardHead"><h2>Leistung</h2><button class="ib micBtn" aria-label="Sprachsteuerung" title="Sprachsteuerung"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></svg></button></div>
 <div class="profiles" role="group" aria-label="Profile">
@@ -901,6 +1024,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <button data-prof="extreme"><b>Extrem</b><span></span></button></div>
 <div class="coreChips" role="group" aria-label="Kerne"><span>Kerne</span><button data-c="1">1</button><button data-c="2">2</button><button data-c="4">4</button><button data-c="8">8</button><button data-c="16">16</button><button data-c="max">Max</button></div>
 <p class="powerNow" id="powerNow"></p>
+<label class="hostIdle"><input type="checkbox" id="hostIdleOn" role="switch"><span><b>Hauptgerät rechnet mit</b><small>Aus: dieses Gerät bleibt kalt, nur die verbundenen Geräte minen</small></span></label>
 </article>
 <article class="card copilot" id="cpCard">
 <div class="cpTop"><span class="cpIcon"><svg class="ico" aria-hidden="true"><use href="#i-BrainCircuit"></use></svg></span>
@@ -953,6 +1077,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="cardHead"><h2>Leistung</h2><div class="seg" id="spanSwitch" aria-label="Diagrammzeitraum"><button data-span="60" aria-pressed="true">1 Min.</button><button data-span="300" aria-pressed="false">5 Min.</button></div></div>
 <div id="plot" tabindex="0" role="img" aria-label="Hashrate der letzten Minute"><canvas id="graph"></canvas><div id="tip" hidden></div></div>
 </article>
+<article class="card teamCard" id="teamCard"><div class="cardHead"><h2>Team &amp; Wärme</h2><span class="small" id="teamSum"></span></div><div id="teamList"></div><div id="teamInvite" hidden><canvas id="miniQr" width="10" height="10" aria-label="QR-Code zum Beitreten"></canvas><div><span>Team-Code</span><b id="miniCode"></b><p>Am anderen Gerät die Seite öffnen → <em>Gerät verbinden</em> → <em>Beitreten</em> → Code eintippen. Oder QR scannen.</p></div></div><div id="teamSaved"></div></article>
 <article class="card smallDevices">
 <div class="cardHead"><h2>Geräte <span id="amount" class="badge">1</span></h2><button class="link" data-go="devices">Alle <svg class="ico" aria-hidden="true"><use href="#i-ArrowUpRight"></use></svg></button></div>
 <div id="compact"></div>
@@ -1003,7 +1128,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="card block reading"><div class="cardHead"><h2>Der ganze Prompt</h2><button class="secondary" id="copyPrompt"><svg class="ico" aria-hidden="true"><use href="#i-Copy"></use></svg>Kopieren</button></div>
 <div id="promptBody"></div></div>
 </section>
-<footer><span><svg class="ico" aria-hidden="true"><use href="#i-FlaskConical"></use></svg><span class="verChip">v12</span><span id="footTxt">Echte SHA-256d-Arbeit · ohne Pool-Brücke ka echte Auszahlung.</span></span><button class="link" data-open="about">Wie geht des? <svg class="ico" aria-hidden="true"><use href="#i-CircleHelp"></use></svg></button></footer>
+<footer><span><svg class="ico" aria-hidden="true"><use href="#i-FlaskConical"></use></svg><span class="verChip">v15</span><span id="footTxt">Echte SHA-256d-Arbeit · ohne Pool-Brücke ka echte Auszahlung.</span></span><button class="link" data-open="about">Wie geht des? <svg class="ico" aria-hidden="true"><use href="#i-CircleHelp"></use></svg></button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="inside">
 <div class="modalTop"><h2 id="modalHeading"></h2><button class="ib" id="close" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="#i-X"></use></svg></button></div>
@@ -1079,7 +1204,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <section id="lobby" hidden>
 <div class="lobbyHead"><span class="cpIcon"><svg class="ico" aria-hidden="true"><use href="#i-MonitorSmartphone"></use></svg></span><div><b>Mining-Team</b><p id="lobbyHost">Du wurdest eingeladen.</p></div></div>
 <div id="lobbyForm"><label for="lobbyName">Dei Gerätename</label><input id="lobbyName" maxlength="24" autocomplete="off">
-<label class="toggle"><div><b>Steuerung durchs Hauptgerät erlauben</b><span>Des Hauptgerät darf bei dir nur Last, Start und Stopp setzen.</span></div><input id="lobbyRemote" type="checkbox" role="switch"></label>
+<label class="toggle"><div><b>KI vom Hauptgerät steuert mit</b><span>Des Hauptgerät setzt bei dir Stufe, Start und Stopp. Dei Gerät passt trotzdem selber auf Hitze und Akku auf.</span></div><input id="lobbyRemote" type="checkbox" role="switch" checked></label>
 <button class="primary wide" id="lobbyJoin"><svg class="ico" aria-hidden="true"><use href="#i-ArrowRight"></use></svg>Team beitreten</button></div>
 <div id="lobbyIn" hidden><div class="lobbyOk"><svg class="ico" aria-hidden="true"><use href="#i-Check"></use></svg><b>Du bist im Team.</b></div><div id="lobbyList"></div>
 <div class="rowActions"><button class="primary" id="lobbyStart"><svg class="ico" aria-hidden="true"><use href="#i-Play"></use></svg>Mining starten</button><button class="secondary" id="lobbyClose">Zur Übersicht</button></div></div>
@@ -1087,7 +1212,17 @@ button:active:not(:disabled){transform:scale(.965)}
 <p id="lobbyMsg" class="small" role="status"></p>
 <button class="link diagBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-Gauge"></use></svg>Verbindungstest</button>
 <ol class="steps2 diagOut" hidden></ol>
-<p class="small verTag">Orbit Mining-Labor · Version 12</p>
+<p class="small verTag">Orbit Mining-Labor · Version 15</p>
+</section>
+<section id="devctl" hidden>
+<div class="dcHead"><b id="dcName"></b></div>
+<div class="dcStats" id="dcStats"></div>
+<p class="small warn" id="dcRemote" hidden>Des Gerät hat die Steuerung durchs Hauptgerät ausgeschaltet.</p>
+<h3>Stufe für des Gerät</h3>
+<div class="dcStages"><button data-dcs="cool">Kühl</button><button data-dcs="eco">Eco</button><button data-dcs="bal">Ausgewogen</button><button data-dcs="perf">Leistung</button><button data-dcs="turbo">Turbo</button><button data-dcs="extreme">Extrem 🔥</button></div>
+<div class="rowActions"><button class="secondary" id="dcFollow">Wie Hauptgerät</button><button class="primary" id="dcRun">Starten</button></div>
+<p class="small" id="dcNote"></p>
+<div id="dcBody"></div>
 </section>
 <section id="erase" hidden><p>Willst wirklich alle eigenen Messungen aus dem Verlauf löschen?</p><div class="rowActions"><button class="secondary" id="cancelClear">Abbrechen</button><button class="primary" id="eraseYes">Löschen</button></div></section>
 <section id="pairing" hidden>
@@ -1098,6 +1233,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <button class="link" id="copyCode"><svg class="ico" aria-hidden="true"><use href="#i-Copy"></use></svg>Code kopieren</button>
 <textarea id="codeFallback" readonly hidden aria-label="Code zum Kopieren"></textarea>
 </div>
+<div id="codeJoinBox" hidden><label for="codeIn">Team-Code eintippen</label><div class="together"><input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="z. B. K7M-2QX"><button class="primary" id="codeGo">Beitreten</button></div><p class="small">Oder scann unten den QR-Code vom Hauptgerät.</p></div>
 <div id="readArea" hidden><button class="primary wide" id="scan"><svg class="ico" aria-hidden="true"><use href="#i-ScanLine"></use></svg><span>QR-Code scannen</span></button>
 <div id="camera" hidden><video muted playsinline id="video"></video><button class="secondary" id="endCam">Kamera aus</button></div>
 <div class="alt"><button id="fromPhoto" class="link"><svg class="ico" aria-hidden="true"><use href="#i-Image"></use></svg>QR aus Bild</button><button class="link" id="pasteToggle"><svg class="ico" aria-hidden="true"><use href="#i-ClipboardPaste"></use></svg>Text eingeben</button></div>
@@ -1107,7 +1243,7 @@ button:active:not(:disabled){transform:scale(.965)}
 </div>
 <p id="err" role="alert" hidden></p>
 <button class="secondary wide" id="retry" hidden><svg class="ico" aria-hidden="true"><use href="#i-RefreshCw"></use></svg>Neu probieren</button>
-<div id="shareRow" hidden><code id="joinUrl"></code>
+<div id="shareRow" hidden><div class="bigCode"><span>Team-Code</span><b id="teamCode"></b><small>Auf dem anderen Gerät „Gerät verbinden“ → „Beitreten“ → Code eintippen</small></div><code id="joinUrl"></code>
 <div class="rowActions shareActs"><button class="primary" id="shareLink"><svg class="ico" aria-hidden="true"><use href="#i-ArrowUpRight"></use></svg>Link teilen</button><button class="secondary" id="waLink"><svg class="ico" aria-hidden="true"><use href="#i-MessageCircle"></use></svg>WhatsApp</button></div>
 <p class="small">Teilen schickt den Link über WhatsApp, Bluetooth (Nearby Share), SMS und mehr. Der Link funktioniert, solang die App hier offen is.</p></div>
 <div id="urlBox" hidden><label for="appUrl">Online-Adresse der App</label><div class="together"><input id="appUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://dein-name.github.io/orbit/mining.html"><button class="secondary" id="saveUrl">Speichern</button></div>
@@ -1129,6 +1265,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="fsPages"><section class="fsP" data-p="1"></section><section class="fsP" data-p="2" hidden></section><section class="fsP" data-p="3" hidden></section><section class="fsP" data-p="4" hidden></section></div>
 </div>
 <div id="ecoScr" hidden><div><b id="ecoRate">0 H/s</b><span id="ecoDay"></span><small>Eco · Tipp zum Zurückkehren</small></div></div>
+<div id="errBar" role="alert" hidden></div>
 <div id="toast" role="status" hidden></div>
 <noscript>Mach die Datei in an Browser mit JavaScript auf.</noscript>
 <script type="text/plain" id="sourcePrompt">ORBIT  /  MINING-LABOR 11  ·  Beitreten klappt immer, schöneres Vollbild, Animationen
@@ -1795,13 +1932,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </script>
 <script id="workerSource" type="text/plain">// SHA-256d-Miner. Ein Worker = ein Rechenkern. orbitSha() wird davor eingefügt.
-const S=orbitSha();
+const S=orbitSha(),F=orbitFast(S);
 let mid,M,jobId='',time=0,word=0,spent=0,bits=18,LOAD=25;
 function setJob(d){
  const h=new Uint8Array(d.h76);jobId=d.jobId;time=new DataView(h.buffer).getUint32(68,true);
- mid=S.midstate(h);M=S.tail(h);word=d.start|0;spent=0;
+ mid=S.midstate(h);M=S.tail(h);F.prep(mid,M);word=d.start|0;spent=0;
 }
-function roll(){time=(time+1)>>>0;M[1]=S.bswap(time);spent=0}
+function roll(){time=(time+1)>>>0;M[1]=S.bswap(time);F.prep(mid,M);spent=0}
 onmessage=function(e){
  const d=e.data;
  if(d.k==='job'){setJob(d);return}
@@ -1814,12 +1951,12 @@ onmessage=function(e){
   const t=performance.now(),end=Math.min(finish,t+step*LOAD/100);
   if(t<finish) do{
    for(let j=0;j<1024;j++){
-    const z=S.run(mid,M,word);
+    const z=F.run(word);
     if(z>=bits){
      const h=S.hex();
      if(z>best){best=z;bestHash=h}
      postMessage({k:'share',jobId,time,nonce:S.bswap(word)>>>0,z,bits,hash:h});
-    }else if(z>best){best=z;bestHash=S.hex()}
+    }
     word=(word+1)|0;
     if(++spent>=4294967296)roll();
    }
@@ -1840,6 +1977,14 @@ onmessage=function(e){
 <script>
 (()=>{
 'use strict';
+// Kompatibilität für ältere iPads/Safari
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true});
+if(!String.prototype.at)Object.defineProperty(String.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true});
+if(!Promise.any)Promise.any=ps=>new Promise((res,rej)=>{let n=0,errs=[];ps=[...ps];if(!ps.length)rej(Error('none'));ps.forEach((p,i)=>Promise.resolve(p).then(res,e=>{errs[i]=e;if(++n===ps.length)rej(Error('alle fehlgeschlagen'))}))});
+if(!Promise.allSettled)Promise.allSettled=ps=>Promise.all([...ps].map(p=>Promise.resolve(p).then(value=>({status:'fulfilled',value}),reason=>({status:'rejected',reason}))));
+// Sichtbare Fehlermeldung, damit ma auf jedem Gerät sieht, wenn was klemmt
+addEventListener('error',e=>{try{const b=document.getElementById('errBar');if(b){b.hidden=false;b.textContent='Fehler: '+(e.message||'unbekannt')+(e.lineno?' (Zeile '+e.lineno+')':'')}}catch{}});
+addEventListener('unhandledrejection',e=>{try{const m=String(e.reason?.message||e.reason||'');if(/abort|NotAllowed|share/i.test(m))return;const b=document.getElementById('errBar');if(b&&m){b.hidden=false;b.textContent='Fehler: '+m.slice(0,140)}}catch{}});
 function orbitSha(){
  const K=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
  const IV=new Int32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
@@ -1884,6 +2029,52 @@ function orbitSha(){
  }
  function hex(){let s='';for(let i=7;i>=0;i--){const v=bswap(T2[i])>>>0;s+=v.toString(16).padStart(8,'0')}return s}
  return {sha256,midstate,tail,run,hex,bswap};
+}
+// Schneller Pfad: Runden 0–2 des 2. Blocks und W16/W17 hängen nit von der Nonce ab -> einmal pro Auftrag vorrechnen.
+// Zweite SHA-256 bricht nach Runde 60 ab, wenn die nötigen 16 Nullbits fehlen.
+function orbitFast(S){
+ const K=new Int32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+ const W=new Int32Array(64),W2=new Int32Array(64),H=new Int32Array(8);
+ let mid,st3=new Int32Array(8),w16=0,w17=0,m0=0,m1=0,m2=0;
+ const s0=x=>(x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3),s1=x=>(x>>>17|x<<15)^(x>>>19|x<<13)^(x>>>10);
+ function prep(md,M){
+  mid=md;m0=M[0];m1=M[1];m2=M[2];
+  let a=md[0],b=md[1],c=md[2],d=md[3],e=md[4],f=md[5],g=md[6],h=md[7];
+  const w=[m0,m1,m2];
+  for(let i=0;i<3;i++){
+   const t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+w[i])|0;
+   const t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&b)^(a&c)^(b&c)))|0;
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+  }
+  st3[0]=a;st3[1]=b;st3[2]=c;st3[3]=d;st3[4]=e;st3[5]=f;st3[6]=g;st3[7]=h;
+  // W16 = s1(W14)+W9+s0(W1)+W0, W17 = s1(W15)+W10+s0(W2)+W1 (W9,W10,W14=0, W15=640)
+  w16=(s0(m1)+m0)|0;w17=(s1(640)+s0(m2)+m1)|0;
+  W[0]=m0;W[1]=m1;W[2]=m2;W[4]=0x80000000|0;for(let i=5;i<15;i++)W[i]=0;W[15]=640;W[16]=w16;W[17]=w17;
+  W2[8]=0x80000000|0;for(let i=9;i<15;i++)W2[i]=0;W2[15]=256;
+ }
+ // Gibt die Nullbits zurück; unter 16 nur 0 (reicht für Anteile, die immer >=16 brauchen).
+ function run(word){
+  W[3]=word;
+  for(let i=18;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16])|0}
+  let a=st3[0],b=st3[1],c=st3[2],d=st3[3],e=st3[4],f=st3[5],g=st3[6],h=st3[7];
+  for(let i=3;i<64;i++){
+   const t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+W[i])|0;
+   const t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&b)^(a&c)^(b&c)))|0;
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+  }
+  W2[0]=(mid[0]+a)|0;W2[1]=(mid[1]+b)|0;W2[2]=(mid[2]+c)|0;W2[3]=(mid[3]+d)|0;W2[4]=(mid[4]+e)|0;W2[5]=(mid[5]+f)|0;W2[6]=(mid[6]+g)|0;W2[7]=(mid[7]+h)|0;
+  for(let i=16;i<64;i++){const x=W2[i-15],y=W2[i-2];W2[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W2[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W2[i-16])|0}
+  a=0x6a09e667;b=0xbb67ae85|0;c=0x3c6ef372;d=0xa54ff53a|0;e=0x510e527f;f=0x9b05688c|0;g=0x1f83d9ab;h=0x5be0cd19;
+  for(let i=0;i<61;i++){
+   const t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+W2[i])|0;
+   const t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&b)^(a&c)^(b&c)))|0;
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+  }
+  // e nach Runde 60 wird des Endwort 7
+  if(((e+0x5be0cd19)&0xffff)!==0)return 0;
+  return S.run(mid,new Int32Array([m0,m1,m2,word,0x80000000|0,0,0,0,0,0,0,0,0,0,0,640]),word);
+ }
+ return {prep,run};
 }
 const SHA=orbitSha();
 
@@ -3335,12 +3526,12 @@ const bounded=(n,max=1e15)=>Number.isFinite(n)&&n>=0&&n<=max;
 const safeName=n=>String(n??'').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069<>]/g,'').trim().slice(0,24);
 const algos=['SHA-256d'];const LOADS=Array.from({length:19},(_,i)=>10+i*5),DURS=[30,120,300,900,0];
 const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');
-const myId=uuid(),mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const myId=(()=>{try{let v=sessionStorage.getItem('OrbitMine.id');if(!v||!/^[0-9a-f]{16}$/.test(v)){v=uuid();sessionStorage.setItem('OrbitMine.id',v)}return v}catch{return uuid()}})(),mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 let persist=true;
 function read(key,fallback){try{let s=localStorage.getItem('OrbitMine.2.'+key);return s?JSON.parse(s):fallback}catch{persist=false;return fallback}}
 function write(key,x){try{localStorage.setItem('OrbitMine.2.'+key,JSON.stringify(x))}catch{persist=false}}
 const data=read('options',{})||{};
-const prefs={name:safeName(data.name)||(mobile?'Mei Handy':'Mei Computer'),a:0,seconds:DURS.includes(data.seconds)?data.seconds:300,load:LOADS.includes(data.load)?data.load:25,anim:data.anim!==false,price:data.price!==false,remote:data.remote===true,cores:Number.isInteger(data.cores)&&data.cores>=1&&data.cores<=32?data.cores:Math.max(1,Math.min(4,Math.ceil((navigator.hardwareConcurrency||2)/2))),gpu:data.gpu===true,sound:data.sound!==false,notify:data.notify===true,addr:typeof data.addr==='string'&&/^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(data.addr)?data.addr:'',url:typeof data.url==='string'&&/^https:\/\/[^\s#]{4,200}$/.test(data.url)?data.url:'',watt:bounded(data.watt,2000)&&data.watt>=1?data.watt:(mobile?5:30),cent:bounded(data.cent,200)&&data.cent>=1?data.cent:25};
+const prefs={name:safeName(data.name)||(mobile?'Mei Handy':'Mei Computer'),a:0,seconds:DURS.includes(data.seconds)?data.seconds:300,load:LOADS.includes(data.load)?data.load:25,anim:data.anim!==false,price:data.price!==false,remote:data.remote===true,ext:data.ext===true,lastJoin:typeof data.lastJoin==='string'?data.lastJoin.slice(0,8):'',hostIdle:data.hostIdle===true,cores:Number.isInteger(data.cores)&&data.cores>=1&&data.cores<=32?data.cores:Math.max(1,Math.min(4,Math.ceil((navigator.hardwareConcurrency||2)/2))),gpu:data.gpu===true,sound:data.sound!==false,notify:data.notify===true,addr:typeof data.addr==='string'&&/^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(data.addr)?data.addr:'',url:typeof data.url==='string'&&/^https:\/\/[^\s#]{4,200}$/.test(data.url)?data.url:'',watt:bounded(data.watt,2000)&&data.watt>=1?data.watt:(mobile?5:30),cent:bounded(data.cent,200)&&data.cent>=1?data.cent:25};
 let logs=read('runs',[]);if(!Array.isArray(logs))logs=[];
 logs=logs.filter(l=>l&&bounded(l.total)&&bounded(l.t,1e14)&&bounded(l.ms,1e8)&&bounded(l.peak,1e11)&&LOADS.includes(l.load)&&Number.isSafeInteger(l.shares)&&l.shares>=0).slice(0,40);
 const numbers=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -3414,7 +3605,7 @@ async function gather(pc,desc){
 function checkedInfo(x){
  if(!x||!validId(x.id)||typeof x.name!=='string'||!safeName(x.name)||!bounded(x.rate,1e11)||!Number.isSafeInteger(x.count)||!bounded(x.count,1e15))return null;
  const act=x.active===true&&!x.away,n=(v,max)=>bounded(v,max)?v:0;
- return {name:safeName(x.name),phone:x.phone===true,a:0,id:x.id,count:x.count,active:act,rate:act?x.rate:0,away:x.away===true,watt:n(x.watt,5000),load:LOADS.includes(x.load)?x.load:0,remote:x.remote===true,cores:Number.isInteger(x.cores)&&x.cores>=1&&x.cores<=64?x.cores:1,gpu:x.gpu===true,
+ return {name:safeName(x.name),phone:x.phone===true,a:0,id:x.id,count:x.count,active:act,rate:act?x.rate:0,away:x.away===true,watt:n(x.watt,5000),load:LOADS.includes(x.load)?x.load:0,remote:x.remote===true,cores:Number.isInteger(x.cores)&&x.cores>=1&&x.cores<=64?x.cores:1,gpu:x.gpu===true,heat:Number.isInteger(x.heat)&&x.heat>=0&&x.heat<=100?x.heat:0,bat:Number.isInteger(x.bat)&&x.bat>=-1&&x.bat<=100?x.bat:-1,chg:x.chg===true,stage:['cool','eco','bal','perf','turbo','extreme'].includes(x.stage)?x.stage:'',ext:x.ext===true,
   shares:Number.isSafeInteger(x.shares)&&x.shares>=0?x.shares:0,work:n(x.work,1e24),best:Number.isInteger(x.best)&&x.best>=0&&x.best<=256?x.best:0};
 }
 // Mining-Auftrag: echter Blockkopf mit dem aktuellen Bitcoin-Blockhash (oder Übungsvorlage ohne Netz).
@@ -3495,7 +3686,7 @@ function makeBridge(){
   return {rows,count:rows.reduce((a,m)=>a+m.count,0),peak:0,shares:board?.shares||0,work:board?.work||0,best:board?.best||0,finds:board?.finds||[],pay:rows,pool:poolInfo};
  }
  function tick(force=false){const n=Date.now();if(!force&&n-lastSent<850)return;lastSent=n;send({k:'stat',v:localInfo()})}
- return {isBridge:true,isGuest:()=>true,size:()=>0,watch(){},snapshot,tick,leave(){},remove(){},accept(){return false},control(cmd){send({k:'ctl',...cmd});return (board?.rows||[]).filter(r=>r.id!==myId&&r.remote).length},
+ return {isBridge:true,isGuest:()=>true,size:()=>0,watch(){},snapshot,tick,leave(){},remove(){},accept(){return false},control(cmd,id){send({k:'ctl',...cmd,...(id?{to:id}:{})});return (board?.rows||[]).filter(r=>r.id!==myId&&r.remote).length},
   shutdown(){closed=true;clearTimeout(timer);try{ws?.close()}catch{}},
   sendShare(m){send({k:'share',job:m.jobId,time:m.time,nonce:m.nonce,bits:m.bits})},online:()=>ws?.readyState===1};
 }
@@ -3612,7 +3803,7 @@ function makeTeam(){
      if((rec!==pending&&!rec.peerjs)||msg.k!=='hello'||msg.key!==rec.token||!x||x.id===myId||(peers.has(x.id)&&!rec.peerjs)){lost();return}
      if(rec.host&&peers.has(x.id))remove(x.id,true);
      greet();rec.info=x;rec.last=now;rec.ready=true;
-     if(rec.host){rec.base=x.count;peers.set(x.id,rec)}
+     if(rec.host){rec.base=x.count;peers.set(x.id,rec);try{ctlSent.delete(x.id);setTimeout(teamSync,600)}catch{}if(!hostCfg.used){hostCfg.used=true;write('hostcfg',hostCfg)}}
      else{
       upstream=rec;rec.base=localTotal;ownBase=rec.base;
       rec.board={rows:[{...x,count:0}],count:0,peak:0,shares:0,work:0,best:0,finds:[]};resetGroup()
@@ -3637,7 +3828,7 @@ function makeTeam(){
   }
   if(rec.host)bind(rec.pc.createDataChannel('orbit-mine-v2'));else rec.pc.ondatachannel=e=>bind(e.channel)
  }
- function control(cmd){let n=0;for(const rec of peers.values())if(rec.info.remote){send(rec,{k:'ctl',...cmd});n++}return n}
+ function control(cmd,id){let n=0;for(const rec of peers.values())if(rec.info.remote&&(!id||rec.info.id===id)){send(rec,{k:'ctl',...cmd});n++}return n}
  return {isGuest:()=>!!upstream,size:()=>peers.size,watch,snapshot,tick,leave,remove,shutdown,accept,sendShare,control}
 }
 // Verbindungsdialog. Der erste QR ist die Einladung, der zweite die Antwort.
@@ -3662,7 +3853,7 @@ function pairFailure(msg){
 function pairText(a,b){$('pairInfo').innerHTML='<b>'+esc(a)+'</b><p>'+esc(b)+'</p>'}
 function layoutPair(which){
  pairStop();mode=which;errorMsg();$('retry').hidden=true;$('pairTop').hidden=false;
- $('readArea').hidden=true;$('pairOut').hidden=true;$('codeFallback').hidden=true;
+ $('readArea').hidden=true;$('pairOut').hidden=true;$('codeFallback').hidden=true;$('codeJoinBox').hidden=which!=='guest';if(which==='guest'){$('shareRow').hidden=true;const sh=$('shareHint');if(sh)sh.hidden=true}
  $('invite').setAttribute('aria-pressed',String(mode==='host'));$('join').setAttribute('aria-pressed',String(mode==='guest'));
  $('scan').querySelector('span').textContent=mode==='guest'?'Einladung scannen':'Antwort scannen';
  $('pairNote').textContent='Öffne dieselbe HTML auf beiden Geräten im selben WLAN. Zeig den Code nur deiner Gruppe.';
@@ -3692,7 +3883,7 @@ async function pairStart(){
   pairText('Einladung wird erstellt …','Verbindung zur Vermittlung wird aufgebaut.');
   try{
    await startHostPeer();if(activeDialog!=='pairing'||mode!=='host')return;
-   showCode(joinLink(base));$('copyCode').innerHTML=icon('Copy')+'Link kopieren';$('joinUrl').textContent=shownCode;$('shareRow').hidden=false;$('readArea').hidden=true;$('lanBtn').hidden=false;
+   showCode(joinLink(base));$('teamCode').textContent=prettyCode(hostCfg.code);$('copyCode').innerHTML=icon('Copy')+'Link kopieren';$('joinUrl').textContent=shownCode;$('shareRow').hidden=false;$('readArea').hidden=true;$('lanBtn').hidden=false;
    pairText('Mit der Handy-Kamera scannen','Der Link öffnet die App in Chrome und führt direkt in die Lobby. Derselbe Code gilt für alle Geräte, solang die App hier offen is.');
    $('pairNote').textContent='Geht über Internet, auch in verschiedenen Netzen. Zeig den Code nur deiner Gruppe.';
    return;
@@ -3714,7 +3905,7 @@ function joinMode(){
  layoutPair('guest');
  if(team.size()){pairFailure('Als Hauptgerät musst zuerst die anderen Geräte trennen, bevor du wo beitrittst.');return}
  if(typeof RTCPeerConnection==='undefined'){pairFailure('Dein Browser unterstützt hier ka WebRTC.');return}
- pairText('1 · Einladung einlesen','Scann den QR-Code am Hauptgerät. Danach kriegst deinen Antwortcode.');
+ pairText('1 · Einladung einlesen','Tipp den Team-Code vom Hauptgerät ein – oder scann seinen QR-Code.');
  readMode='I';$('readArea').hidden=false;
 }
 $('join').onclick=joinMode;$('invite').onclick=pairStart;
@@ -3862,12 +4053,13 @@ async function joinRelay(j,step){
  throw Error('Hauptgerät auf ka Relay erreichbar');
 }
 function parseJoin(s){
+ const cm=String(s).match(/#c=([A-Za-z0-9-]{6,8})$/);if(cm){const c=normCode(cm[1]);if(c)return fromCode(c)}
  const m=String(s).match(/#t=(orbitmine-[0-9a-f]{16})\.([0-9a-f]{16})(?:\.b(\d))?$/);
  return m?{host:m[1],token:m[2],b:m[3]!=null?+m[3]:null}:null;
 }
 function loadPeerJS(){
  if(window.Peer)return Promise.resolve();
- return peerLoad??=new Promise((res,rej)=>{
+ return peerLoad=peerLoad||new Promise((res,rej)=>{
   const s=document.createElement('script');s.src=PEERJS;s.crossOrigin='anonymous';
   const t=setTimeout(()=>{peerLoad=null;rej(Error('PeerJS lädt nit'))},8000);
   s.onload=()=>{clearTimeout(t);window.Peer?res():rej(Error('PeerJS fehlt'))};s.onerror=()=>{clearTimeout(t);peerLoad=null;s.remove();rej(Error('PeerJS konnte nit laden'))};
@@ -3888,20 +4080,21 @@ function openPeer(id){
 // Hauptgerät: Direktweg (PeerJS) und Relay parallel. Eins von beiden reicht.
 let hostId='',hostRelayIdx=null;
 async function startHostPeer(){
- if(!hostId){hostId='orbitmine-'+uuid();hostToken=uuid()}
+ if(!hostId){const j=fromCode(hostCfg.code);hostId=j.host;hostToken=j.token}
  const tasks=[];
  if(!(hostPeer&&!hostPeer.destroyed))tasks.push(loadPeerJS().then(()=>openPeer(hostId)).then(p=>{
   p.on('connection',conn=>acceptPeer(conn));
   p.on('disconnected',()=>setTimeout(()=>{if(!p.destroyed)try{p.reconnect()}catch{}},2000));
   hostPeer=p;
- }).catch(()=>{}));
- else if(hostPeer.disconnected)try{hostPeer.reconnect()}catch{}
- if(!hostRelay.open())tasks.push(startHostRelay(hostId).then(c=>{hostRelayIdx=c.index}).catch(()=>{}));
- await Promise.all(tasks);
- if(!(hostPeer&&!hostPeer.destroyed)&&!hostRelay.open())throw Error('Ka Internet-Vermittlung erreichbar');
+ }).catch(e=>{if(String(e?.type||e).includes('unavailable-id'))setTimeout(()=>{if(!(hostPeer&&!hostPeer.destroyed))startHostPeer().catch(()=>{})},7000);throw e}));
+ else{if(hostPeer.disconnected)try{hostPeer.reconnect()}catch{}tasks.push(Promise.resolve())}
+ if(!hostRelay.open())tasks.push(startHostRelay(hostId).then(c=>{if(hostRelayIdx==null)hostRelayIdx=c.index}));
+ else tasks.push(Promise.resolve());
+ // Sobald der erste Weg steht, geht’s los; der Rest verbindet im Hintergrund.
+ try{await Promise.any(tasks)}catch{throw Error('Ka Internet-Vermittlung erreichbar')}
  return {id:hostId};
 }
-function joinLink(base){return base+'#t='+hostId+'.'+hostToken+(hostRelayIdx!=null?'.b'+hostRelayIdx:'')}
+function joinLink(base){return base+'#c='+hostCfg.code}
 // Datenkanal von PeerJS so verpacken, dass er sich wie a RTCDataChannel verhält.
 function adapt(conn){
  const a={label:'orbit-mine-v2',get readyState(){return conn.open?'open':'connecting'},get bufferedAmount(){return conn.dataChannel?.bufferedAmount||0},
@@ -3934,13 +4127,15 @@ function step(k,state,text){const li=document.querySelector('#lobbySteps [data-s
 function openLobby(j){
  lobbyJoin=j;show('lobby');
  $('lobbyForm').hidden=false;$('lobbyIn').hidden=true;$('lobbyJoin').disabled=false;$('lobbySteps').hidden=true;
- $('lobbyName').value=prefs.name;$('lobbyRemote').checked=prefs.remote;
+ $('lobbyName').value=prefs.name;$('lobbyRemote').checked=true;
  $('lobbyHost').textContent='Du wurdest zu an Mining-Team eingeladen. Tipp auf „Team beitreten“.';$('lobbyMsg').textContent='';
 }
 let joinTry=0,joinBusy=false;
-function lobbyFail(t){if(activeDialog!=='lobby')show('lobby');joinBusy=false;$('lobbyForm').hidden=false;$('lobbyIn').hidden=true;$('lobbyJoin').disabled=false;$('lobbyJoin').innerHTML=icon('ArrowRight')+'Nochmal probieren';$('lobbyMsg').textContent=t;$('lobbyMsg').className='small warn'}
+function lobbyFail(t){if(autoJ){autoJ=false;joinBusy=false;return}if(activeDialog!=='lobby')show('lobby');joinBusy=false;$('lobbyForm').hidden=false;$('lobbyIn').hidden=true;$('lobbyJoin').disabled=false;$('lobbyJoin').innerHTML=icon('ArrowRight')+'Nochmal probieren';$('lobbyMsg').textContent=t;$('lobbyMsg').className='small warn'}
 function lobbyJoined(name){
- joinBusy=false;step('host','ok','Hauptgerät antwortet: '+name);
+ joinBusy=false;
+ if(lobbyJoin?.code){prefs.lastJoin=lobbyJoin.code;write('options',prefs)}
+ if(autoJ){autoJ=false;autoTries=0;toast('Wieder im Team von '+name+'.');return}step('host','ok','Hauptgerät antwortet: '+name);
  if(activeDialog!=='lobby')show('lobby');
  setTimeout(()=>{$('lobbyForm').hidden=true;$('lobbyIn').hidden=false;$('lobbyMsg').textContent='';$('lobbyHost').textContent='Hauptgerät: '+name;renderLobby()},600);
 }
@@ -3989,7 +4184,7 @@ $('lobbyJoin').onclick=async()=>{
 async function diagnose(box){
  box.hidden=false;
  const rows=[['net','Internet'],['peer','PeerJS laden'],['sig','PeerJS-Vermittlung'],...brokerList().map((u,i)=>['b'+i,'Relay '+new URL(u).hostname])];
- box.innerHTML=rows.map(([k,t])=>'<li data-d="'+k+'" class="run"><i></i><span>'+t+'</span></li>').join('')+'<li data-d="ver" class="ok"><i></i><span>Version 12 · '+(location.protocol==='https:'?'online ('+location.host+')':location.protocol==='file:'?'Datei (ohne Link-Beitritt)':location.host)+'</span></li>';
+ box.innerHTML=rows.map(([k,t])=>'<li data-d="'+k+'" class="run"><i></i><span>'+t+'</span></li>').join('')+'<li data-d="ver" class="ok"><i></i><span>Version 15 · '+(location.protocol==='https:'?'online ('+location.host+')':location.protocol==='file:'?'Datei (ohne Link-Beitritt)':location.host)+'</span></li>';
  const set=(k,ok,t)=>{const li=box.querySelector('[data-d="'+k+'"]');li.className=ok?'ok':'bad';if(t)li.querySelector('span').textContent=t};
  set('net',navigator.onLine,navigator.onLine?'Internet da':'Ka Internet');
  const t0=performance.now();
@@ -4000,6 +4195,8 @@ async function diagnose(box){
 many('.diagBtn').forEach(b=>b.onclick=()=>diagnose(b.nextElementSibling));
 $('lobbyStart').onclick=()=>{if(run){manualStop=Date.now();stop('Gestoppt.')}else start();renderLobby()};
 $('lobbyClose').onclick=closeBox;
+$('codeGo').onclick=()=>{const c=normCode($('codeIn').value);if(!c){toast('Der Code hat 6 Zeichen, z. B. K7M-2QX.');return}if(c===hostCfg.code){toast('Des is dei eigener Team-Code.');return}stopCamera?.();closeBox();openLobby(fromCode(c))};
+$('codeIn').onkeydown=e=>{if(e.key==='Enter')$('codeGo').click()};
 $('lanBtn').onclick=()=>{lanOnly=true;$('shareRow').hidden=true;pairStart()};
 const inviteText=()=>'Komm in mei Orbit-Mining-Team! Tipp auf den Link, dann bist in der Lobby: ';
 $('shareLink').onclick=async()=>{
@@ -4018,7 +4215,7 @@ window.addEventListener('pagehide',()=>{try{hostPeer?.destroy();guestPeer?.destr
 // Kamera und Bild bleiben im Browser. Der lokale Leser kennt auch die hier erzeugten QR-Codes.
 let nativeScanner;
 async function decodeImage(src,w,h){
- try{if(window.BarcodeDetector){nativeScanner??=new BarcodeDetector({formats:['qr_code']});const r=await nativeScanner.detect(src);if(r.length)return r[0].rawValue}}catch{}
+ try{if(window.BarcodeDetector){nativeScanner=nativeScanner||new BarcodeDetector({formats:['qr_code']});const r=await nativeScanner.detect(src);if(r.length)return r[0].rawValue}}catch{}
  const scale=Math.min(1,1050/Math.max(w,h)),canvas=document.createElement('canvas');
  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(src,0,0,canvas.width,canvas.height);
@@ -4067,7 +4264,7 @@ let page='home',activeDialog='',timeout,run=null,localTotal=0,localRate=0,latest
 let team=null,graphtime=60,history=[],hover=null,chartDirty=true;
 let job=null,prevJob=null,ledger=new Map(),finds=[],feedKey='',lastSnap=null,battery=null,netBad=false,lastNet=0;
 let net=read('net',null);if(!net||!hexOK(net.hash)||!Number.isInteger(net.bits)||!Number.isInteger(net.height)||!bounded(net.time,Date.now()+1000)||typeof net.source!=='string')net=null;
-const localInfo=()=>({id:myId,name:prefs.name,phone:mobile,a:0,rate:run?localRate:0,count:localTotal,active:!!run,watt:prefs.watt,load:prefs.load,remote:prefs.remote,cores:run?run.units.filter(u=>u.kind==='cpu').length:prefs.cores,gpu:!!run?.units.some(u=>u.kind==='gpu')});
+const localInfo=()=>({id:myId,name:prefs.name,phone:mobile,a:0,rate:run?localRate:0,count:localTotal,active:!!run,watt:prefs.watt,load:prefs.load,remote:prefs.remote,cores:run?run.units.filter(u=>u.kind==='cpu').length:prefs.cores,gpu:!!run?.units.some(u=>u.kind==='gpu'),heat:Math.round(heat),bat:battery?Math.round(battery.level*100):-1,chg:!!battery?.charging,stage:curProf(),ext:!!prefs.ext});
 function toast(s){clearTimeout(timeout);$('toast').hidden=false;$('toast').textContent=s;timeout=setTimeout(()=>$('toast').hidden=true,4200)}
 function changePage(p){
  const names={home:'Mining-Labor',history:'Verlauf',devices:'Geräte',prompt:'Prompt'};
@@ -4080,7 +4277,7 @@ function changePage(p){
  if(p==='home'){hover=null;requestAnimationFrame(draw)}
  updateUI();renderDevices(true);window.scrollTo(0,0);
 }
-function closeBox(){if(mod.open)mod.close();cleanupBox()}
+function closeBox(){if(mod.open||mod.hasAttribute('open')){if(typeof mod.close==='function')mod.close();else{mod.removeAttribute('open');mod.classList.remove('fallbackOpen')}}cleanupBox()}
 function cleanupBox(){
  if(activeDialog==='pairing'){pairStop();lanOnly=false;$('urlBox').hidden=true;$('lanBtn').hidden=true;$('shareRow').hidden=true}
  activeDialog='';
@@ -4093,7 +4290,7 @@ function show(id){
  if(id==='copilot'&&fsOn){fsGo(3);return}
  if(activeDialog)closeBox();
  activeDialog=id;
- $('modalHeading').textContent=({lobby:'Lobby',copilot:'KI-Copilot',aiset:'KI-Einstellungen',bridgeJoin:'Gerät dazuholen',configBox:'Mining einstellen',prefs:'Einstellungen',pairing:'Gerät verbinden',puzzle:'Selber lösen',erase:'Verlauf löschen?',about:'So geht’s',payout:'Auszahlung & Abrechnung'})[id];
+ $('modalHeading').textContent=({devctl:'Gerät steuern',lobby:'Lobby',copilot:'KI-Copilot',aiset:'KI-Einstellungen',bridgeJoin:'Gerät dazuholen',configBox:'Mining einstellen',prefs:'Einstellungen',pairing:'Gerät verbinden',puzzle:'Selber lösen',erase:'Verlauf löschen?',about:'So geht’s',payout:'Auszahlung & Abrechnung'})[id];
  many('.inside > section').forEach(el=>el.hidden=el.id!==id);
  if(id==='prefs'){$('soundOn').checked=prefs.sound;$('notifyOn').checked=prefs.notify;$('nick').value=prefs.name;$('priceOn').checked=prefs.price;$('anim').checked=prefs.anim;$('watt').value=prefs.watt;$('cent').value=prefs.cent}
  if(id==='payout')renderPayout();
@@ -4102,7 +4299,7 @@ function show(id){
  if(id==='bridgeJoin')drawQr($('bQr'),lastSnap?.pool?.url||location.origin,560),$('bUrl').textContent=lastSnap?.pool?.url||location.origin;
  if(id==='configBox'){draft={dur:prefs.seconds,load:prefs.load};choiceRender()}
  if(id==='puzzle'&&!task)newTask();
- mod.showModal();mod.scrollTop=0;
+ if(typeof mod.showModal==='function')mod.showModal();else{mod.setAttribute('open','');mod.classList.add('fallbackOpen')}mod.scrollTop=0;
  if(id==='pairing')pairStart();
 }
 many('[data-go]').forEach(b=>b.onclick=()=>changePage(b.dataset.go));
@@ -4197,7 +4394,7 @@ const CORES=Math.max(1,Math.min(32,navigator.hardwareConcurrency||4));
 const STEP=Math.floor(4294967296/(CORES+2));
 const HALF=Math.max(1,Math.ceil(CORES/2));
 const hasGpu=!!navigator.gpu;let gpuBroken=false;
-function workerURL(){return URL.createObjectURL(new Blob([orbitSha.toString()+'\n'+$('workerSource').textContent],{type:'text/javascript'}))}
+function workerURL(){return URL.createObjectURL(new Blob([orbitSha.toString()+'\n'+orbitFast.toString()+'\n'+$('workerSource').textContent],{type:'text/javascript'}))}
 // Sichere Grenzen: Handy ohne Laden nur halbe Kerne und höchstens 75 %.
 // Alle Stufen gehen auch ohne Ladekabel. Gegen Hitze schützt die Drossel-Erkennung der KI.
 function limits(){
@@ -4264,6 +4461,7 @@ function setGpu(on,why){
 }
 function start(){
  if(run||document.hidden)return;
+ if(prefs.hostIdle&&!(team.isGuest()&&!team.isBridge)){if(!coord)coordStart();return}
  if(!job)setJob(makeJob());
  const L=limits();
  const r={units:[],seed:rand32(),base:localTotal,start:performance.now(),count:0,peak:0,ms:0,shares:0,work:0,best:0,recordZ:24,jobs:{[job.id]:job},
@@ -4282,7 +4480,7 @@ function start(){
  }catch{if(run)stop();toast('Der Browser unterstützt Web Worker in der Ansicht nit.')}
 }
 function stop(reason=''){
- if(!run)return;
+ if(!run){if(coord&&reason&&!/Akku/.test(reason))coordStop();return}
  let r=run;run=null;localRate=0;clearTimeout(r.kill);r.w.terminate();r.lock?.release().catch(()=>{});
  if(bench&&!bench.stopping){bench=null;cpPush('rule','Benchmark abgebrochen')}
  r.ms=performance.now()-r.start;
@@ -4352,7 +4550,7 @@ async function gpuInit(){
  const mod=dev.createShaderModule({code:genWGSL()});
  const info=await mod.getCompilationInfo?.();if(info?.messages?.some(m=>m.type==='error'))throw Error('Shader-Fehler');
  const pipes={};
- const pipe=async wg=>pipes[wg]??=await dev.createComputePipelineAsync({layout:'auto',compute:{module:mod,entryPoint:'main',constants:{WG:wg}}});
+ const pipe=async wg=>pipes[wg]=pipes[wg]||await dev.createComputePipelineAsync({layout:'auto',compute:{module:mod,entryPoint:'main',constants:{WG:wg}}});
  dev.lost.then(()=>{gpuShared=null});
  return gpuShared={dev,pipe,name:ad.info?.description||ad.info?.vendor||'GPU'};
 }
@@ -4462,7 +4660,7 @@ let actx=null;
 function chime(kind){
  if(!prefs.sound)return;
  try{
-  actx??=new (window.AudioContext||window.webkitAudioContext)();
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   const notes=kind==='pool'?[660,880,1320]:kind==='record'?[880,1175]:[740];
   notes.forEach((f,i)=>{const o=actx.createOscillator(),v=actx.createGain(),t=actx.currentTime+i*0.11;
    o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(0.12,t+0.015);v.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
@@ -4520,7 +4718,7 @@ $('copyBridgeCmd').onclick=async()=>{
 };
 setInterval(()=>{if(prefs.addr&&Date.now()-addrAt>300000)updateAddr()},10000);
 
-$('start').onclick=()=>{if(run){manualStop=Date.now();stop('Gestoppt.')}else start()};
+$('start').onclick=()=>{if(coord){coordStop();toast('Team gestoppt.')}else if(run){manualStop=Date.now();stop('Gestoppt.')}else start()};
 $('quickStop').onclick=()=>{manualStop=Date.now();stop('Gestoppt.')};
 function renderHistory(){
  $('clear').disabled=!logs.length;
@@ -4536,7 +4734,7 @@ function renderDevices(force=false){
  const rows=(page==='home'?current.slice(0,fsOn?8:3):current).map(m=>{
   let own=m.id===myId,flag=m.away?'Ka Signal':m.active?'Am Minen':'Bereit';
   if(current.filter(q=>q.name===m.name).length>1)m={...m,name:m.name+' · '+m.id.slice(-3).toUpperCase()};
-  return '<div class="dev"><span class="tile">'+icon(m.phone?'Smartphone':'Monitor')+'</span><div class="who"><b title="'+esc(m.name)+'">'+esc(m.name)+'</b><span class="status"><i class="dot '+(m.away?'':'online')+'"></i>'+flag+(m.load&&m.active?' · '+m.load+' % · '+m.cores+'×'+(m.gpu?'+GPU':''):'')+(own?' · Du':'')+'</span></div><div class="speed">'+speed(m.rate)+'<small>'+fmt(m.shares)+(m.shares===1?' Anteil':' Anteile')+(page==='devices'?' · '+shortNum(m.count)+' H':'')+'</small></div>'+(!guest&&page==='devices'&&!own?'<button class="ib" data-kick="'+m.id+'" aria-label="Gerät trennen" title="Gerät trennen">'+icon('Unplug')+'</button>':'')+'</div>';
+  return '<div class="dev'+(guest?'':' tap')+'" data-id="'+m.id+'"><span class="tile">'+icon(m.phone?'Smartphone':'Monitor')+'</span><div class="who"><b title="'+esc(m.name)+'">'+esc(m.name)+'</b><span class="status"><i class="dot '+(m.away?'':'online')+'"></i>'+flag+(m.load&&m.active?' · '+m.load+' % · '+m.cores+'×'+(m.gpu?'+GPU':''):'')+(own?' · Du':'')+'</span>'+heatHTML(own?heat:m.heat||0)+'</div><div class="speed">'+speed(m.rate)+'<small>'+fmt(m.shares)+(m.shares===1?' Anteil':' Anteile')+(page==='devices'?' · '+shortNum(m.count)+' H':'')+'</small></div>'+(!guest&&page==='devices'&&!own?'<button class="ib" data-kick="'+m.id+'" aria-label="Gerät trennen" title="Gerät trennen">'+icon('Unplug')+'</button>':'')+'</div>';
  }).join('');
  if(force||rows!==deviceHTML){
   $(page==='home'?'compact':'allDevices').innerHTML=rows;
@@ -4554,7 +4752,7 @@ function renderDevices(force=false){
  });
 }
 $('allDevices').onclick=e=>{const btn=e.target.closest('[data-kick]');if(btn)team.remove(btn.dataset.kick)};
-$('leave').onclick=()=>team.leave();
+$('leave').onclick=()=>{prefs.lastJoin='';write('options',prefs);team.leave()};
 function resetGroup(){peak=0;total=0;totalRate=0;history=[];hover=null;savedSample=0;chartDirty=true;ledger=new Map();finds=[];feedKey=''}
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 function sci(n,d=2){
@@ -4613,7 +4811,7 @@ function updateUI(){
  rateTo(totalRate);
  $('count').textContent=current.length;$('amount').textContent=current.length;$('scope').textContent=current.length>1?'Team':'Solo';
  $('activeN').textContent=current.filter(m=>m.active).length+' minen grad';
- $('sum').textContent=innerWidth<730?shortNum(total):fmt(total);$('sum').title=fmt(total);
+ $('sum').title=fmt(total);
  $('peak').textContent=speed(peak);
  const a1=avg(60),a5=avg(300);
  $('avg1').textContent=speed(a1);$('avg1n').textContent=shortNum(Math.round(a1*60))+' Hashes/Min.';
@@ -4622,11 +4820,11 @@ function updateUI(){
  const el=run?(performance.now()-run.start)/1000:0;
  $('left').textContent=prefs.seconds?duration(Math.max(0,Math.ceil(prefs.seconds-el))):run?duration(Math.floor(el)):'∞';
  $('quickStop').hidden=!run||page==='home';$('remain').textContent=$('left').textContent;
- $('state').textContent=run?'Am Minen':'Bereit';$('state').classList.toggle('active',!!run);
+ $('state').textContent=run?'Am Minen':coord?'Team mint · Hauptgerät kalt':'Bereit';$('state').classList.toggle('active',!!run||coord);
  $('jobTag').textContent=job?(job.pool?(s.pool?.test?'Übungs-Pool':'Pool · Block '+fmt(job.height)):job.real?'Block '+fmt(job.height+1):'Übungsvorlage'):'…';
  $('jobTag').title=job?'Auftrag '+job.id+(job.prev?' · Vorgänger '+job.prev.slice(0,16)+'…':''):'';
  $('scope').textContent=team.isBridge?'Pool':current.length>1?'Team':'Solo';
- renderPool(s);renderCopilot();renderPower();moneyBase(s);watchPool(s);if(page==='home')renderAddr();
+ renderPool(s);renderCopilot();renderPower();renderGuest();renderTeamMini();trackTeamLife(s);trackRoster();renderTicker(s);sumBase={s:s.count||0,l:(team.isGuest()&&!team.isBridge)?life.h:teamLife.h,t:performance.now(),r:run||coord||current.some(m=>m.active)?totalRate:0};moneyBase(s);watchPool(s);if(page==='home')renderAddr();
  {const h=document.querySelector('.hero');if(h)h.style.setProperty('--heat',run?Math.min(1,(prefs.load/100)*(0.35+0.65*(run.units.length/(CORES+(hasGpu?1:0))))).toFixed(2):'0')}
  document.body.classList.toggle('working',current.some(m=>m.active));document.body.classList.toggle('still',!prefs.anim);
  if(latest&&page==='devices'){
@@ -4759,34 +4957,224 @@ function autopilot(){
  }
  if(ai.on&&run&&ai.tips&&aiReady()&&!aiBusy&&Date.now()-aiLastCheck>300000&&performance.now()-run.start>90000)aiCheck();
 }
-// Team: Ziel, Start und Stopp an Geräte schicken, die des erlauben.
+// ───────── Team-Code: fester Code pro Hauptgerät, überlebt Neuladen. Daraus werden ID und Schlüssel abgeleitet. ─────────
+const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const shaHex=t=>Array.from(SHA.sha256(new TextEncoder().encode(t)),b=>b.toString(16).padStart(2,'0')).join('');
+let hostCfg=read('hostcfg',null);
+if(!hostCfg||typeof hostCfg.code!=='string'||!/^[A-HJ-NP-Z2-9]{6}$/.test(hostCfg.code)){
+ const r=crypto.getRandomValues(new Uint8Array(6));hostCfg={code:Array.from(r,x=>CODE_ABC[x%32]).join(''),used:false};write('hostcfg',hostCfg);
+}
+const fromCode=c=>({host:'orbitmine-'+shaHex('orbit-id:'+c).slice(0,16),token:shaHex('orbit-tok:'+c).slice(0,16),b:null,code:c});
+const prettyCode=c=>c.slice(0,3)+'-'+c.slice(3);
+function normCode(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/0/g,'O').replace(/1/g,'I').replace(/I/g,'J');return /^[A-HJ-NP-Z2-9]{6}$/.test(c)?c:null}
+// Gast: automatisch wieder ins letzte Team
+let autoJ=false,autoTries=0;
+function autoRejoin(){
+ const c=prefs.lastJoin&&normCode(prefs.lastJoin);if(!c||c===hostCfg.code)return;
+ if(team.isGuest()||team.size()||team.isBridge||joinBusy||document.hidden||autoTries>12)return;
+ autoTries++;autoJ=true;lobbyJoin=fromCode(c);doJoin();
+}
+setTimeout(autoRejoin,1800);setInterval(()=>{if(prefs.lastJoin&&!team.isGuest())autoRejoin()},30000);
+// Hauptgerät: wenn schon mal wer im Team war, gleich wieder erreichbar sein
+setTimeout(()=>{if(hostCfg.used&&!prefs.lastJoin&&!team.isBridge&&/^https?:$/.test(location.protocol))startHostPeer().catch(()=>{})},1200);
+// Gespeicherte Geräte-Liste am Hauptgerät
+let roster=read('roster',{});if(!roster||typeof roster!=='object')roster={};
+let rosterSaved=0;
+function trackRoster(){
+ if(team.isGuest()&&!team.isBridge)return;
+ for(const m of current){if(m.id===myId)continue;const key=String(m.name).slice(0,40)+(m.phone?'·h':'·p');const r=roster[key]||{name:m.name,h:0,last:0,seen:0,sid:''};if(r.sid!==m.id){r.sid=m.id;r.seen=0}const prev=r.seen||0;
+  if(m.count>prev)r.h+=m.count-prev;r.seen=m.count;r.name=m.name;r.last=Date.now();r.phone=m.phone;roster[key]=r}
+ const keys=Object.keys(roster);if(keys.length>40){keys.sort((a,b)=>roster[a].last-roster[b].last).slice(0,keys.length-40).forEach(k=>delete roster[k])}
+ if(Date.now()-rosterSaved>10000){rosterSaved=Date.now();write('roster',roster)}
+}
+addEventListener('pagehide',()=>write('roster',roster));
+const rosterOf=m=>Object.values(roster).find(r=>r.sid===m.id);
+// KI lernt pro Stufe: Bei welcher Einstellung des Gerät warm wird, und wie viele Hashes 1 % Akku bringt
+let learn=read('learn',{});if(!learn||typeof learn!=='object')learn={};
+const saveLearn=()=>write('learn',learn);
+function learnStart(k){
+ const L=learn[k];if(!L||Date.now()-L.t>7*86400000)return {hold:0,cores:null,load:null,gpuOff:false};
+ cpPush('rule','KI hat gelernt: '+STAGES[k].n+' startet gleich mit '+(L.cores??'allen')+' Kernen'+(L.load?' und '+L.load+' %':'')+(L.gpuOff?' ohne GPU':'')+', damit’s nit heiß wird','leistung');
+ return {hold:Date.now()+180000,cores:L.cores??null,load:L.load??null,gpuOff:!!L.gpuOff};
+}
+let batMark=null;
+function batLearn(){
+ if(!battery||!run||battery.charging){batMark=null;return}
+ const lv=Math.round(battery.level*100);
+ if(!batMark||batMark.stage!==curProf()){batMark={lv,h:localTotal,stage:curProf()};return}
+ if(lv<=batMark.lv-1){
+  const hpp=(localTotal-batMark.h)/Math.max(1,batMark.lv-lv),k=curProf()||'manuell';
+  const L=learn[k]||{t:Date.now()};L.hpp=L.hpp?L.hpp*0.6+hpp*0.4:hpp;L.t=Date.now();learn[k]=L;saveLearn();
+  batMark={lv,h:localTotal,stage:k};
+ }
+}
+setInterval(batLearn,5000);
+// Live mitzählende Hashes (voll ausgeschrieben)
+let sumBase={s:0,l:0,t:0,r:0};
+function sumTick(){
+ if(document.hidden)return;
+ const dt=Math.min(3,(performance.now()-sumBase.t)/1000),add=sumBase.r*dt;
+ const s=Math.round(sumBase.s+add),l=Math.round(sumBase.l+add);
+ $('sum').textContent=fmt(s);
+ const ls=$('lifeSum');if(ls)ls.textContent=fmt(l);
+}
+setInterval(sumTick,120);
+// Fund-Ticker im Startbild
+let tickKey='';
+function renderTicker(s){
+ const f=(s.finds||[])[0];const el=$('heroTicker');if(!el)return;
+ if(!f){el.hidden=true;return}
+ el.hidden=false;const key=f.hash;if(key===tickKey)return;tickKey=key;
+ const zh=Math.floor(f.z/4);
+ el.innerHTML='<span class="tkL">Letzter Fund</span><code><b>'+f.hash.slice(0,zh)+'</b>'+f.hash.slice(zh,30)+'…</code><em>'+f.z+' Bit · '+esc(f.name)+'</em>';
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+
+// ───────── Gespeicherte Hashes: Team (Hauptgerät/Solo) und eigenes Gerät bleiben nach dem Schließen erhalten ─────────
+let teamLife=read('teamlife',{h:0,shares:0});if(!teamLife||!bounded(teamLife.h,1e19))teamLife={h:0,shares:0};
+let lastTeamCnt=null,lastTeamShares=null,teamLifeSaved=0;
+function trackTeamLife(s){
+ if(team.isGuest()&&!team.isBridge){$('lifeSum').parentElement.title='Dei Gerät insgesamt (gespeichert)';return}
+ const c=s.count||0,sh=s.shares||0;
+ if(lastTeamCnt!=null&&c>lastTeamCnt)teamLife.h+=c-lastTeamCnt;
+ if(lastTeamShares!=null&&sh>lastTeamShares)teamLife.shares+=sh-lastTeamShares;
+ lastTeamCnt=c;lastTeamShares=sh;
+ if(Date.now()-teamLifeSaved>8000){teamLifeSaved=Date.now();write('teamlife',teamLife)}
+ $('lifeSum').parentElement.title='Ganzes Team insgesamt, über alle Sitzungen (gespeichert): '+fmt(Math.round(teamLife.h))+' Hashes, '+fmt(teamLife.shares)+' Anteile';
+}
+addEventListener('pagehide',()=>write('teamlife',teamLife));
+// ───────── Hauptgerät kalt lassen: nur die verbundenen Geräte rechnen ─────────
+let coord=false;
+const hosting=()=>team.isBridge||(!team.isGuest()&&team.size()>0);
+function coordStart(){
+ coord=true;$('start').innerHTML=icon('Square')+'Stoppen';$('start').classList.add('stop');
+ if(!hosting())toast('Hauptgerät bleibt kalt. Sobald a Gerät beitritt, fängt’s an zu minen.');
+ ctlSent.clear();teamSync();updateUI();
+}
+function coordStop(){coord=false;$('start').innerHTML=icon('Play')+'Mining starten';$('start').classList.remove('stop');ctlSent.clear();teamSync();updateUI()}
+function setHostIdle(v,src){
+ v=!!v;if(prefs.hostIdle===v)return;prefs.hostIdle=v;write('options',prefs);
+ if(v&&run){const was=true;stop('');coordStart()}
+ else if(!v&&coord){coord=false;start();const k=curProf();if(k&&k!=='eco')stagePilot(true,1,true);else if(k==='eco')ecoKick()}
+ cpPush('rule',v?'Hauptgerät bleibt kalt · nur die verbundenen Geräte rechnen':'Hauptgerät rechnet wieder mit',src==='KI'?'chef':'leistung');
+ renderPower(true);updateUI();
+}
+// ───────── Hauptgerät steuert alle: Stufe, Start/Stopp; pro Gerät überschreibbar ─────────
+const devCtl=new Map();const ctlSent=new Map();
+function setStageQuiet(k,src){
+ if(!STAGES[k])return;
+ if(curProf()===k&&ai.on)return;
+ prefs.prof=k;ai.on=true;ai.mode=k==='eco'?'eco':'stage';if(k!=='eco')ai.stage=k;saveAi();write('options',prefs);
+ stg=k==='eco'?{hold:0,cores:null,load:null,gpuOff:false}:learnStart(k);
+ if(run){if(k==='eco'){ecoReset();ecoKick()}else stagePilot(true,1,true)}
+ cpPush('rule',src+' setzt Stufe '+STAGES[k].n,'leistung');renderPower(true);renderCopilot(true);
+}
 function teamSync(){
- if(!ai.on||!ai.team)return;
- if(!team.isBridge&&!(!team.isGuest()&&team.size()))return;
- const cmd={load:ai.target,run:run?'start':'stop'},key=JSON.stringify(cmd);
- if(key===lastCtl&&Date.now()-lastCtlT<15000)return;
- const first=key!==lastCtl;lastCtl=key;lastCtlT=Date.now();
- const n=team.control(cmd);
- if(first&&n)cpPush('rule','Team: '+n+' Gerät'+(n>1?'e':'')+' auf '+cmd.load+' %, '+(cmd.run==='start'?'minen':'Pause'));
+ const hosting=team.isBridge?ai.on&&ai.team:!team.isGuest()&&team.size()>0;
+ if(!hosting)return;
+ const base={stage:curProf()||'bal',run:run||coord?'start':'stop'};
+ const ids=team.isBridge?['*']:current.filter(m=>m.id!==myId&&m.remote).map(m=>m.id);
+ for(const id of ids){
+  const cmd={...base,...(devCtl.get(id)||{})},key=JSON.stringify(cmd),old=ctlSent.get(id);
+  if(old&&old.key===key&&Date.now()-old.t<15000)continue;
+  ctlSent.set(id,{key,t:Date.now()});
+  team.control(cmd,id==='*'?null:id);
+ }
 }
 function applyCtl(m,src){
  if(!prefs.remote)return;
- if(Number.isInteger(m.load)&&LOADS.includes(m.load)){
-  if(remoteTarget!==m.load)cpPush('rule',src+' setzt Ziel '+m.load+' %');
-  remoteTarget=m.load;
-  if(run&&!(run.cool&&Date.now()-run.cool<120000))setLoad(m.load,'');
+ if(typeof m.stage==='string'&&STAGES[m.stage]){
+  hostStage=m.stage;
+  const want=prefs.ext?'extreme':m.stage;
+  if(curProf()!==want)setStageQuiet(want,src);
+ }else if(Number.isInteger(m.load)&&LOADS.includes(m.load)){
+  remoteTarget=m.load;if(run&&!(run.cool&&Date.now()-run.cool<120000))setLoad(m.load,'');
  }
  if(m.run==='stop'&&run){cpPush('rule','Gestoppt von '+src);stop(src+' hat gestoppt.')}
- else if(m.run==='start'&&!run&&!document.hidden&&Date.now()-manualStop>600000&&!(battery&&!battery.charging&&battery.level<0.2)){
-  if(Number.isInteger(m.load)&&LOADS.includes(m.load)&&m.load!==prefs.load){prefs.load=m.load;write('options',prefs)}
+ else if(m.run==='start'&&!run&&!document.hidden&&Date.now()-manualStop>600000&&!(battery&&!battery.charging&&battery.level<0.15)){
   cpPush('rule','Gestartet von '+src);start();
+  const k=prefs.ext?'extreme':hostStage;if(k&&STAGES[k]){if(k==='eco')ecoKick();else stagePilot(true,1,true)}
  }
 }
+let hostStage='';
+// Wärme-Index: Browser dürfen ka Temperatur lesen. Geschätzt aus Leistungsabfall bei gleicher Einstellung plus Last.
+let heat=0;
+function heatTick(){
+ let raw=0;
+ if(run){
+  const n=cpuUnits(run).length,gpu=run.units.some(u=>u.kind==='gpu');
+  const loadPart=Math.min(45,(prefs.load/100)*(n/CORES)*38+(gpu?10:0));
+  let drop=0;if(run.loadPeak&&performance.now()-run.loadAt>15000)drop=Math.max(0,Math.min(1,(1-localRate/run.loadPeak)/0.35));
+  raw=loadPart+drop*55+(run.cool&&Date.now()-run.cool<120000?10:0);
+ }
+ heat+=(Math.min(100,raw)-heat)*(raw>heat?0.12:0.05);
+}
+setInterval(heatTick,1000);
+const heatLabel=h=>h<35?'kühl':h<70?'warm':'heiß';
+const heatHTML=h=>'<span class="heat h'+(h<35?0:h<70?1:2)+'" title="Wärme-Index (geschätzt aus Leistungsabfall und Last; Browser dürfen ka Grad auslesen)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>'+Math.round(h)+' % '+heatLabel(h)+'</span>';
+// Geräte-Steuerung am Hauptgerät
+let devOpen='';
+function openDev(id){if(team.isGuest()&&!team.isBridge)return;devOpen=id;show('devctl');renderDevCtl()}
+function renderDevCtl(){
+ if(activeDialog!=='devctl')return;
+ const m=current.find(x=>x.id===devOpen);
+ if(!m){$('dcBody').innerHTML='<p class="small">Des Gerät is nimmer verbunden.</p>';return}
+ const own=m.id===myId,ov=devCtl.get(m.id)||{},stageNow=own?curProf():m.stage;
+ $('dcName').textContent=m.name+(own?' · Du':'');
+ $('dcStats').innerHTML='<div><span>Hashrate</span><b>'+speed(m.rate)+'</b></div><div><span>Hashes</span><b>'+shortNum(m.count)+'</b></div><div><span>Anteile</span><b>'+fmt(m.shares)+'</b></div><div><span>Wärme</span><b>'+heatHTML(own?heat:m.heat)+'</b></div><div><span>Kerne</span><b>'+(m.cores||1)+(m.gpu?' + GPU':'')+' · '+(m.load||0)+' %</b></div><div><span>Insgesamt</span><b>'+(rosterOf(m)?shortNum(rosterOf(m).h)+' H':own?shortNum(life.h)+' H':'–')+'</b></div><div><span>Akku</span><b>'+(m.bat>=0?m.bat+' %'+(m.chg?' · lädt':''):'–')+'</b></div>';
+ $('dcRemote').hidden=own||m.remote;
+ many('[data-dcs]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dcs===(ov.stage||(stageNow||'')))));
+ $('dcFollow').setAttribute('aria-pressed',String(!ov.stage&&!own));$('dcFollow').hidden=own;
+ $('dcRun').innerHTML=(m.active?icon('Square')+'Stoppen':icon('Play')+'Starten');
+ $('dcNote').textContent=own?'Des is dei Hauptgerät. Die Stufe gilt als Vorgabe für alle, die nix Eigenes eingestellt haben.':ov.stage||ov.run?'Eigene Einstellung für des Gerät. „Wie Hauptgerät“ nimmt sie zurück.':'Folgt dem Hauptgerät.'+(m.ext?' Hat selber Extrem eingeschaltet.':'');
+}
+setInterval(renderDevCtl,1000);
+function devSet(patch){
+ if(devOpen===myId){if(patch.stage)applyProfile(patch.stage);if(patch.run){if(patch.run==='stop'){manualStop=Date.now();stop('Gestoppt.')}else if(!run)start()}renderDevCtl();return}
+ const cur={...(devCtl.get(devOpen)||{}),...patch};devCtl.set(devOpen,cur);ctlSent.delete(devOpen);teamSync();renderDevCtl();
+ const m=current.find(x=>x.id===devOpen);cpPush('rule',(m?.name||'Gerät')+': '+(patch.stage?'Stufe '+STAGES[patch.stage].n:patch.run==='start'?'Start':'Stopp'),'pool');
+}
+many('[data-dcs]').forEach(b=>b.onclick=()=>devSet({stage:b.dataset.dcs}));
+$('dcFollow').onclick=()=>{devCtl.delete(devOpen);ctlSent.delete(devOpen);teamSync();renderDevCtl()};
+$('dcRun').onclick=()=>{const m=current.find(x=>x.id===devOpen);if(m)devSet({run:m.active?'stop':'start'})};
+document.addEventListener('click',e=>{const d=e.target.closest('.dev[data-id]');if(!d||e.target.closest('[data-kick]'))return;openDev(d.dataset.id)});
+// Schlanke Ansicht auf beigetretenen Geräten
+function renderGuest(){
+ const g=team.isGuest()&&!team.isBridge;document.body.classList.toggle('guestMode',g);
+ if(!g)return;
+ const host=current.find(m=>m.id!==myId&&!m.remote)||current.find(m=>m.id!==myId);
+ $('gHost').textContent='Gesteuert von '+(host?.name||'Hauptgerät');
+ $('gStage').textContent=(STAGES[curProf()]?.n||'–')+(prefs.ext?' (selber)':'');
+ $('gRate').textContent=speed(localRate);$('gHashes').textContent=shortNum(localTotal);
+ $('gHeat').innerHTML=heatHTML(heat);
+ $('gStart').innerHTML=run?icon('Square')+'Stoppen':icon('Play')+'Starten';$('gStart').classList.toggle('stop',!!run);
+ $('gExt').setAttribute('aria-pressed',String(!!prefs.ext));
+}
+$('gStart').onclick=()=>{if(run){manualStop=Date.now();stop('Gestoppt.')}else{manualStop=0;start();const k=prefs.ext?'extreme':hostStage;if(k)setTimeout(()=>{if(k==='eco')ecoKick();else stagePilot(true,1,true)},300)}renderGuest()};
+$('gExt').onclick=()=>{prefs.ext=!prefs.ext;write('options',prefs);setStageQuiet(prefs.ext?'extreme':(hostStage||'bal'),prefs.ext?'Du':'Hauptgerät');team.tick(true);renderGuest()};
+$('gLeave').onclick=()=>{prefs.lastJoin='';write('options',prefs);team.leave()};
+// Team-Karte (Vollbild am PC: unten rechts)
+function renderTeamMini(){
+ if(!fsOn||page!=='home')return;
+ const rows=current.slice(0,6).map(m=>{const h=m.id===myId?heat:m.heat||0;return '<div class="tm'+(m.active?' on':'')+'" data-id="'+m.id+'"><span class="tIco">'+icon(m.phone?'Smartphone':'Monitor')+'</span><b>'+esc(m.name)+(m.id===myId?' · Du':'')+'</b><em>'+speed(m.rate)+'</em>'+heatHTML(h)+'<span class="stg">'+(STAGES[m.id===myId?curProf():m.stage]?.n||'–')+'</span></div>'}).join('');
+ if($('teamList').innerHTML!==rows)$('teamList').innerHTML=rows;
+ const solo=current.length<=1&&!team.isGuest();$('teamInvite').hidden=!solo;
+ if(solo){const base=joinBase();$('miniCode').textContent=prettyCode(hostCfg.code);
+  const link=base?joinLink(base):'';const cv=$('miniQr');cv.hidden=!link;
+  if(link&&cv.dataset.s!==link){cv.dataset.s=link;const qr=new QR.Code(0,0);qr.addData(link);qr.make();const n=qr.getModuleCount(),z=Math.ceil(300/(n+8));cv.width=cv.height=z*(n+8);const g=cv.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#0c0b09';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))g.fillRect((x+4)*z,(y+4)*z,z,z)}
+  if(link&&!(hostPeer&&!hostPeer.destroyed)&&/^https?:$/.test(location.protocol))startHostPeer().catch(()=>{})}
+ const ids=new Set(current.map(m=>m.id));const old=Object.entries(roster).filter(([,r])=>!ids.has(r.sid)).sort((a,b)=>b[1].last-a[1].last).slice(0,4);
+ const sv=old.length?'<div class="tsHead">Früher dabei · gespeichert</div>'+old.map(([id,r])=>'<div class="tm off"><span class="tIco">'+icon(r.phone?'Smartphone':'Monitor')+'</span><b>'+esc(r.name)+'</b><span>'+shortNum(r.h)+' H</span><span class="small">'+new Date(r.last).toLocaleDateString('de-AT')+'</span></div>').join(''):'';
+ if($('teamSaved').innerHTML!==sv)$('teamSaved').innerHTML=sv;
+ $('teamSum').textContent=current.filter(m=>m.active).length+' von '+current.length+' minen · '+speed(totalRate);
+}
+document.addEventListener('click',e=>{const d=e.target.closest('.tm[data-id]');if(d)openDev(d.dataset.id)});
+
 function telemetry(){
  const s=lastSnap||team.snapshot(),c=chain(),R=totalRate;
  const day=c?R*86400/c.H*c.sub:null;
  return {zeit:new Date().toLocaleTimeString('de-AT'),modus:team.isBridge?(s.pool?.test?'Übungs-Pool':'Echter Pool'):current.length>1?'Team per QR':'Solo',
-  geraet:{name:prefs.name,handy:mobile,mint:!!run,last_prozent:prefs.load,ziel_prozent:goal(),ki_modus:ai.mode==='stage'?'Stufe '+STAGES[ai.stage].n:({full:'Vollautomatik',eco:'Eco (KI spart, entscheidet alles, kühl)',half:'Halbautomatik'})[ai.mode],stufen:Object.fromEntries(Object.keys(STAGES).map(k=>[k,stageDesc(k)])),grafikchip_tuning:gpuCfg,tagesprognose:(f=>f?{heute_bisher_eur:quote?f.so*quote.value:null,heute_gesamt_prognose_eur:quote?f.total*quote.value:null,heute_gesamt_sats:f.total*1e8,pro_24h_eur:quote?f.day24*quote.value:null,stunden_uebrig:+f.hoursLeft.toFixed(1)}:null)(forecast()),bots:botStatus(),kerne:run?cpuUnits(run).length:prefs.cores,kerne_gesamt:CORES,kerne_erlaubt:limits().cores,grafikchip:{verfuegbar:hasGpu,an:!!run?.units.some(u=>u.kind==='gpu')},gemerkte_beste_einstellung:profile?{kerne:profile.cores,last:profile.load,gpu:profile.gpu,hashrate:Math.round(profile.rate)}:null,benchmark_laeuft:!!bench,hitze_modus:'sicher',hashrate:Math.round(localRate),spitze:Math.round(run?.peak||0),laufzeit_s:run?Math.round((performance.now()-run.start)/1000):0,
+  geraet:{name:prefs.name,handy:mobile,mint:!!run,last_prozent:prefs.load,ziel_prozent:goal(),hauptgeraet_rechnet_mit:!prefs.hostIdle,gelernt:learn,team_code:hostCfg.code,team_laeuft:!!run||coord,gespeichert_hashes_team:Math.round(teamLife.h),ki_modus:ai.mode==='stage'?'Stufe '+STAGES[ai.stage].n:({full:'Vollautomatik',eco:'Eco (KI spart, entscheidet alles, kühl)',half:'Halbautomatik'})[ai.mode],stufen:Object.fromEntries(Object.keys(STAGES).map(k=>[k,stageDesc(k)])),grafikchip_tuning:gpuCfg,tagesprognose:(f=>f?{heute_bisher_eur:quote?f.so*quote.value:null,heute_gesamt_prognose_eur:quote?f.total*quote.value:null,heute_gesamt_sats:f.total*1e8,pro_24h_eur:quote?f.day24*quote.value:null,stunden_uebrig:+f.hoursLeft.toFixed(1)}:null)(forecast()),bots:botStatus(),kerne:run?cpuUnits(run).length:prefs.cores,kerne_gesamt:CORES,kerne_erlaubt:limits().cores,grafikchip:{verfuegbar:hasGpu,an:!!run?.units.some(u=>u.kind==='gpu')},gemerkte_beste_einstellung:profile?{kerne:profile.cores,last:profile.load,gpu:profile.gpu,hashrate:Math.round(profile.rate)}:null,benchmark_laeuft:!!bench,hitze_modus:'sicher',hashrate:Math.round(localRate),spitze:Math.round(run?.peak||0),laufzeit_s:run?Math.round((performance.now()-run.start)/1000):0,
    drosselt:!!(run&&run.slow),akku:battery?Math.round(battery.level*100)+' %'+(battery.charging?' lädt':' entlädt'):'unbekannt',watt:prefs.watt},
   team:{geraete:current.length,aktiv:current.filter(m=>m.active).length,hashrate:Math.round(R),avg_1min:Math.round(avg(60)),avg_5min:Math.round(avg(300)),anteile:s.shares||0,bester_hash_nullbits:s.best||0,hashes:total},
   pool:s.pool?{host:s.pool.host,test:s.pool.test,schwierigkeit:s.pool.diff,eingereicht:s.pool.sent,angenommen:s.pool.acc,erster_anteil_in_s:R?Math.round(s.pool.diff*2**32/R):null}:null,
@@ -4803,11 +5191,12 @@ Regeln:
 - Optimieren: Steigere erst die Kerne bis zur erlaubten Grenze, dann die Last. Wenn die Hashrate trotz mehr Kernen nicht steigt oder fällt, drosselt das Gerät: dann zurück. Empfiehl bei Unsicherheit den Benchmark.
 - Du bist ein Team aus 4 Bots plus Chef. Antworte als Team: jede Zeile beginnt mit [Leistung], [Akku], [Pool], [Geld] oder [Chef]. Nur die Bots, die zur Frage was Wichtiges zu sagen haben (meist 2 bis 3 Zeilen, je höchstens 2 Sätze). Leistung = Kerne, Last, Grafikchip, Hitze. Akku = Akku, Laden, Strom. Pool = Pool, Team, Anteile. Geld = Ertrag pro Tag mit allen Kommastellen und ehrlich.
 - Tagesprognose: Wenn nach Geld gefragt wird, nutz tagesprognose (heute bisher + Rest des Tages bei gleicher Leistung) und schreib Beträge mit allen Kommastellen aus, ehrlich.
+- Hauptgerät kalt: Wenn der Nutzer will, dass nur die verbundenen Geräte rechnen und des Hauptgerät kühl bleibt, schick ORBIT_ACTION {"host":false}. Mit {"host":true} rechnet es wieder mit. Des darfst du auf Nachfrage immer.
 - 6 Stufen (stufen in der Telemetrie): Kühl, Eco, Ausgewogen, Leistung, Turbo, Extrem; alle auch ohne Ladekabel. Die App schützt vor Hitze, indem sie bei Drosselung zurückgeht. Empfiehl die passende Stufe: für Akku und Kühle Eco/Ausgewogen, für Tempo Leistung/Turbo, Extrem nur kurz.
 - Turbo: Maximum innerhalb der Grenzen. Eco-Modus: das Gerät soll kühl und sparsam bleiben; schlag dort nie mehr Kerne als erlaubt vor.
 - Hitze-Modus ist SICHER: Handy ohne Laden höchstens die erlaubten Kerne und 75 %. Lieber kühl als 5 % mehr Hashes. Achte auf Akku und Strom.
 - Modus: ${ai.mode==='full'?'Vollautomatik (du darfst Ziel-Leistung, Start und Stopp setzen)':'Halbautomatik (der Nutzer startet und stoppt selbst; Ziel-Leistung nur ändern, wenn er dich darum bittet)'}. Ziel-Leistung jetzt ${ai.target} %.
-- Wenn eine Aktion sinnvoll ist, schreib am Ende genau eine Zeile: ORBIT_ACTION {"load":75} (10 bis 100 in 5er-Schritten = neue Ziel-Leistung), {"cores":4} (1 bis kerne_erlaubt), {"gpu":true}, {"bench":true} (Benchmark starten), {"stage":"cool|eco|bal|perf|turbo|extreme"} (Stufe wechseln), {"run":"stop"} oder {"run":"start"}. Mehrere Felder in einem Objekt sind erlaubt. Sonst keine solche Zeile.`;
+- Wenn eine Aktion sinnvoll ist, schreib am Ende genau eine Zeile: ORBIT_ACTION {"load":75} (10 bis 100 in 5er-Schritten = neue Ziel-Leistung), {"cores":4} (1 bis kerne_erlaubt), {"gpu":true}, {"bench":true} (Benchmark starten), {"stage":"cool|eco|bal|perf|turbo|extreme"} (Stufe wechseln), {"host":false} (Hauptgerät bleibt kalt, nur verbundene Geräte rechnen) oder {"host":true}, {"run":"stop"} oder {"run":"start"}. Mehrere Felder in einem Objekt sind erlaubt. Sonst keine solche Zeile.`;
 async function callAI(messages,timeout=60000){
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),timeout);
  const headers={'Content-Type':'application/json'};if(ai.key)headers.Authorization='Bearer '+ai.key;
@@ -4840,6 +5229,7 @@ function applyAction(text,asked){
  const did=[];
  if(Number.isInteger(a.cores)){if(!may)did.push(a.cores+' Kerne vorgeschlagen');else{const c=Math.max(1,Math.min(ai.mode==='eco'?ecoLimits().cores:limits().cores,a.cores));setCores(c,'');did.push('Kerne auf '+c+(c<a.cores?' (sichere Grenze)':''))}}
  if(typeof a.gpu==='boolean'){if(!may)did.push('Grafikchip '+(a.gpu?'an':'aus')+' vorgeschlagen');else if(a.gpu&&!hasGpu)did.push('Grafikchip nit verfügbar');else{setGpu(a.gpu&&limits().gpu,'');did.push('Grafikchip '+(a.gpu&&limits().gpu?'an':'aus'))}}
+ if(typeof a.host==='boolean'){if(!may)did.push(a.host?'Hauptgerät mitrechnen vorgeschlagen':'Hauptgerät kalt lassen vorgeschlagen');else{setHostIdle(!a.host,'KI');did.push(a.host?'Hauptgerät rechnet mit':'Hauptgerät bleibt kalt')}}
  if(typeof a.stage==='string'&&STAGES[a.stage]){if(!may)did.push('Stufe '+STAGES[a.stage].n+' vorgeschlagen');else{applyProfile(a.stage,'von der KI');did.push('Stufe '+STAGES[a.stage].n)}}
  if(a.bench===true){if(!may)did.push('Benchmark vorgeschlagen');else{runBench();did.push('Benchmark gestartet')}}
  if(did.length&&!('run' in a)&&!('load' in a))return {clean,done:did.join(' · ')};
@@ -4979,7 +5369,7 @@ function botStatus(){
  const n=run?cpuUnits(run).length:prefs.cores;
  return {
   leistung:run?(n+' Kern'+(n>1?'e':'')+(run.units.some(u=>u.kind==='gpu')?' + GPU':'')+' · '+prefs.load+' % · '+speed(localRate)+(run.slow?' · warm':' · kühl')):(ai.mode==='eco'?'Eco: startet sanft mit 1 Kern':'Wartet auf Start'),
-  akku:battery?Math.round(battery.level*100)+' %'+(battery.charging?' · lädt':' · ohne Kabel')+' · max. '+((k=>k+(k>1?' Kerne':' Kern'))(ai.on&&ai.mode==='eco'?ecoLimits().cores:L.cores)):(mobile?'Akku unbekannt':'PC · am Strom'),
+  akku:(learn[curProf()]?.hpp?shortNum(learn[curProf()].hpp)+' H je 1 % Akku · ':'')+(battery?Math.round(battery.level*100)+' %'+(battery.charging?' · lädt':' · ohne Kabel')+' · max. '+((k=>k+(k>1?' Kerne':' Kern'))(ai.on&&ai.mode==='eco'?ecoLimits().cores:L.cores)):(mobile?'Akku unbekannt':'PC · am Strom')),
   pool:s.pool?(s.pool.test?'Übungs-Pool':'Echter Pool')+' · '+fmt(s.pool.acc)+' angenommen':(current.length>1?current.length+' Geräte im Team':'Solo')+' · '+fmt(s.shares||0)+' Anteile',
   geld:c?(quote?'≈ '+(longDec(day*quote.value)||['',''] ).join('')+' € / Tag':'≈ '+(longDec(day*1e8)||['','']).join('')+' sats / Tag'):'braucht Netzdaten'
  };
@@ -5008,9 +5398,10 @@ function applyProfile(k,src='von dir'){
  if(!STAGES[k])return;
  prefs.prof=k;ai.on=true;
  if(k==='eco'){ai.mode='eco';saveAi();ecoReset();if(run)ecoKick()}
- else{ai.mode='stage';ai.stage=k;saveAi();stg={hold:0,cores:null,load:null,gpuOff:false};if(run)stagePilot(true,1,true)}
+ else{ai.mode='stage';ai.stage=k;saveAi();stg=learnStart(k);if(run)stagePilot(true,1,true)}
  write('options',prefs);
  cpPush('rule','Stufe '+STAGES[k].n+' · '+src+(k==='extreme'?' · wird warm, die KI passt auf':''),'leistung');
+ if(prefs.hostIdle&&!(team.isGuest()&&!team.isBridge)){if(!coord)coordStart();else{ctlSent.clear();teamSync()}renderCopilot(true);renderPower(true);return}
  if(!run&&!document.hidden){
   manualStop=0;
   if(k!=='eco'){const S=STAGES[k];prefs.cores=S.cores();prefs.load=S.load;prefs.gpu=S.gpu&&hasGpu&&!gpuBroken}
@@ -5038,6 +5429,7 @@ function stagePilot(charging,level,now=false){
    if(wantL>50){stg.load=wantL-10;cpPush('rule',S.n+': wird warm, Last auf '+stg.load+' %','leistung')}
    else if(wantC>1){stg.cores=wantC-1;cpPush('rule',S.n+': wird warm, '+stg.cores+' Kerne','leistung')}
    else if(wantG){stg.gpuOff=true;cpPush('rule',S.n+': wird warm, Grafikchip Pause','leistung')}
+   learn[ai.stage]={...(learn[ai.stage]||{}),cores:stg.cores,load:stg.load,gpuOff:stg.gpuOff,t:Date.now()};saveAi();saveLearn();
   }
  }else{
   run.slow=0;
@@ -5046,6 +5438,7 @@ function stagePilot(charging,level,now=false){
    else if(stg.cores!=null){stg.cores++;if(stg.cores>=full)stg.cores=null}
    else if(stg.load!=null){stg.load+=10;if(stg.load>=S.load)stg.load=null}
    stg.hold=t+Math.round(S.hold*0.75);cpPush('rule',S.n+': wieder kühl, mehr Leistung','leistung');
+   if(stg.cores==null&&stg.load==null&&!stg.gpuOff&&learn[ai.stage]){const L=learn[ai.stage];delete L.cores;delete L.load;delete L.gpuOff;saveLearn()}
   }
  }
 }
@@ -5114,13 +5507,15 @@ setInterval(()=>{if(!document.hidden)renderForecast()},1000);
 let powerKey='';
 function renderPower(force=false){
  const pk=curProf(),n=run?cpuUnits(run).length:prefs.cores,L=limits();
- const key=pk+n+prefs.load+!!run+L.cores+(run?Math.round(localRate/1000):0)+(bench?bench.i:'');if(!force&&key===powerKey)return;powerKey=key;
+ const key=pk+n+prefs.load+!!run+coord+prefs.hostIdle+L.cores+Math.round(totalRate/1000)+(bench?bench.i:'');if(!force&&key===powerKey)return;powerKey=key;
  many('[data-prof]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.prof===pk)));
  many('[data-c]').forEach(b=>{const v=b.dataset.c==='max'?L.cores:+b.dataset.c;b.hidden=b.dataset.c!=='max'&&(v>CORES||v===CORES);b.setAttribute('aria-pressed',String(b.dataset.c==='max'?n===L.cores&&n>2:v===n));b.classList.toggle('locked',v>L.cores)});
  many('[data-prof]').forEach(b=>b.querySelector('span').textContent=stageDesc(b.dataset.prof));
- $('powerNow').textContent=bench?'KI-Auto-Tuning '+bench.i+'/'+bench.n+' · misst dei Gerät, danach gilt die Stufe':run?(n+' von '+CORES+' Kernen · '+prefs.load+' %'+(run.units.some(u=>u.kind==='gpu')?' · GPU':'')+' · '+speed(localRate)+(pk?' · '+PROFS[pk].n:'')):(pk?PROFS[pk].n+' gewählt · tipp auf an Profil zum Starten':'Tipp auf a Profil: startet sofort');
+ $('hostIdleOn').checked=!prefs.hostIdle;
+ $('powerNow').textContent=coord?'Hauptgerät kalt · '+current.filter(m=>m.id!==myId&&m.active).length+' Geräte minen · '+speed(totalRate):bench?'KI-Auto-Tuning '+bench.i+'/'+bench.n+' · misst dei Gerät, danach gilt die Stufe':run?(n+' von '+CORES+' Kernen · '+prefs.load+' %'+(run.units.some(u=>u.kind==='gpu')?' · GPU':'')+' · '+speed(localRate)+(pk?' · '+PROFS[pk].n:'')):(pk?PROFS[pk].n+' gewählt · tipp auf an Profil zum Starten':'Tipp auf a Profil: startet sofort');
 }
 many('[data-prof]').forEach(b=>b.onclick=()=>applyProfile(b.dataset.prof));
+$('hostIdleOn').onchange=()=>setHostIdle(!$('hostIdleOn').checked,'du');
 many('[data-c]').forEach(b=>b.onclick=()=>{
  const L=limits(),v=b.dataset.c==='max'?L.cores:+b.dataset.c;
  if(ai.mode==='eco'&&ai.on&&v>ecoLimits().cores){toast('Im Eco-Modus höchstens '+ecoLimits().cores+' Kerne. Für mehr nimm Ausgewogen oder höher.');return}
@@ -5143,6 +5538,8 @@ function handleVoice(t){
  else if(/ausgewogen|normal|mittel/.test(s)){applyProfile('bal','per Sprache');say('Ausgewogen an.')}
  else if(/extrem/.test(s)){applyProfile('extreme','per Sprache');say('Extrem an. I pass auf, dass’s nit zu heiß wird.')}
  else if(/leistung|schneller/.test(s)){applyProfile('perf','per Sprache');say('Stufe Leistung an.')}
+ else if(/hauptgerät|dieses gerät|nur die anderen|nur andere|kalt/.test(s)&&/aus|nit|nicht|kalt|nur/.test(s)&&!/an\b|wieder|mit\b/.test(s)){setHostIdle(true,'Sprache');say('Hauptgerät bleibt kalt. Nur die anderen Geräte minen.')}
+ else if(/hauptgerät|dieses gerät/.test(s)&&/an\b|wieder|mit/.test(s)){setHostIdle(false,'Sprache');say('Hauptgerät rechnet wieder mit.')}
  else if(/stopp|stop|halt|pause|aufhören|beenden/.test(s)){manualStop=Date.now();stop('Gestoppt per Sprache.');say('Gestoppt.')}
  else if((m=s.match(/(\d+|ein|eins|einen|zwei|drei|vier|fünf|sechs|sieben|acht)\s*(kern|cores?|core)/))){const n=+m[1]||NUM[m[1]];const L=limits();setCores(Math.min(n,L.cores),'per Sprache');say(Math.min(n,L.cores)+' Kerne.'+(n>L.cores?' Mehr is ohne Ladekabel nit sicher.':''))}
  else if(/start|los|beginn|mine|anfangen/.test(s)){if(!run){manualStop=0;start()}say('Mining läuft.')}
@@ -5217,7 +5614,7 @@ function setFs(on){
  if(on){
   if(page!=='home')changePage('home');
   const h=q=>document.querySelector('#home '+q);
-  fsMove(h('.hero'),fsP(1));fsMove($('powerCard'),fsP(1));fsMove(h('.chart'),fsP(1));fsMove($('cpCard'),fsP(3));
+  fsMove(h('.hero'),fsP(1));fsMove($('guestPanel'),fsP(1));fsMove($('powerCard'),fsP(1));fsMove(h('.chart'),fsP(1));fsMove($('teamCard'),fsP(1));fsMove($('cpCard'),fsP(3));
   fsMove(h('.smallDevices'),fsP(2));fsMove(h('.pool'),fsP(2));
   if(activeDialog==='copilot')closeBox();fsMove($('copilot'),fsP(3));$('copilot').hidden=false;
   fsMove(h('.finds'),fsP(2));fsMove($('moneyCard'),fsP(4));fsMove(h('.wallet'),fsP(4));fsMove(h('.earn'),fsP(4));

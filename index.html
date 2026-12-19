@@ -766,6 +766,24 @@ button:active:not(:disabled){transform:scale(.965)}
 .fsP.t3{overflow-y:auto}
 @media(prefers-reduced-motion:reduce){.fsP,.fsP>*,.working .hero:before,.profiles button,.fsTabs .ico{animation:none!important}}
 </style>
+<style id="mine12">
+/* Flüssiger: nur transform/opacity animieren, ka Blur am Handy */
+@media(max-width:600px){.top,.fsBar,nav,.fs .fsBar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.fsBar{background:#141311!important}}
+.working .hero:before{background:linear-gradient(110deg,transparent 35%,#ffffff0a 50%,transparent 65%)!important;background-size:100% 100%!important;animation:sheen2 4.5s linear infinite!important;transform:translateX(-100%);will-change:transform}
+@keyframes sheen2{to{transform:translateX(100%)}}
+.hero{overflow:hidden}
+.copilot.on .cpIcon,.bot.on .bIco{animation:none!important;position:relative}
+.copilot.on .cpIcon:after{content:"";position:absolute;inset:-6px;border-radius:18px;background:radial-gradient(circle,#e58b6555,transparent 70%);animation:glowO 3s ease-in-out infinite;will-change:opacity}
+@keyframes glowO{0%,100%{opacity:.2}50%{opacity:1}}
+.badge.ok:before,.working .status .dot,.fsLive.on i{animation:blink 1.6s ease-in-out infinite!important;box-shadow:none!important}
+@keyframes blink{50%{opacity:.35}}
+.fsP:not([hidden])>*,.fsPages .fsP:not([hidden]){will-change:transform,opacity}
+.hero .silicon{transition:filter 1.2s ease}
+.verChip{font-size:11px;padding:2px 7px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff14;margin-right:8px;color:var(--dim)}
+.verTag{text-align:center;margin-top:10px;opacity:.6}
+.diagBtn{margin-top:12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.diagOut{margin-top:8px}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-Bitcoin" viewBox="0 0 24 24"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></symbol><symbol id="i-Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol id="i-BrainCircuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-ClipboardPaste" viewBox="0 0 24 24"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-FlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="i-Gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-Image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol><symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-Maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-Minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-MonitorSmartphone" viewBox="0 0 24 24"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-QrCode" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-Settings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-Square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="i-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-Unplug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
@@ -985,7 +1003,7 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="card block reading"><div class="cardHead"><h2>Der ganze Prompt</h2><button class="secondary" id="copyPrompt"><svg class="ico" aria-hidden="true"><use href="#i-Copy"></use></svg>Kopieren</button></div>
 <div id="promptBody"></div></div>
 </section>
-<footer><span><svg class="ico" aria-hidden="true"><use href="#i-FlaskConical"></use></svg><span id="footTxt">Echte SHA-256d-Arbeit · ohne Pool-Brücke ka echte Auszahlung.</span></span><button class="link" data-open="about">Wie geht des? <svg class="ico" aria-hidden="true"><use href="#i-CircleHelp"></use></svg></button></footer>
+<footer><span><svg class="ico" aria-hidden="true"><use href="#i-FlaskConical"></use></svg><span class="verChip">v12</span><span id="footTxt">Echte SHA-256d-Arbeit · ohne Pool-Brücke ka echte Auszahlung.</span></span><button class="link" data-open="about">Wie geht des? <svg class="ico" aria-hidden="true"><use href="#i-CircleHelp"></use></svg></button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="inside">
 <div class="modalTop"><h2 id="modalHeading"></h2><button class="ib" id="close" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="#i-X"></use></svg></button></div>
@@ -1067,6 +1085,9 @@ button:active:not(:disabled){transform:scale(.965)}
 <div class="rowActions"><button class="primary" id="lobbyStart"><svg class="ico" aria-hidden="true"><use href="#i-Play"></use></svg>Mining starten</button><button class="secondary" id="lobbyClose">Zur Übersicht</button></div></div>
 <ol id="lobbySteps" class="steps2" hidden></ol>
 <p id="lobbyMsg" class="small" role="status"></p>
+<button class="link diagBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-Gauge"></use></svg>Verbindungstest</button>
+<ol class="steps2 diagOut" hidden></ol>
+<p class="small verTag">Orbit Mining-Labor · Version 12</p>
 </section>
 <section id="erase" hidden><p>Willst wirklich alle eigenen Messungen aus dem Verlauf löschen?</p><div class="rowActions"><button class="secondary" id="cancelClear">Abbrechen</button><button class="primary" id="eraseYes">Löschen</button></div></section>
 <section id="pairing" hidden>
@@ -1092,6 +1113,8 @@ button:active:not(:disabled){transform:scale(.965)}
 <div id="urlBox" hidden><label for="appUrl">Online-Adresse der App</label><div class="together"><input id="appUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://dein-name.github.io/orbit/mining.html"><button class="secondary" id="saveUrl">Speichern</button></div>
 <p class="small">Damit die Handy-Kamera den QR-Code als Link öffnet, muss die App online sein, z. B. auf GitHub Pages. Trag die Adresse einmal ein. Bis dahin geht die Kopplung im WLAN.</p></div>
 <button class="link" id="lanBtn" hidden><svg class="ico" aria-hidden="true"><use href="#i-Unplug"></use></svg>Ohne Internet koppeln (nur WLAN, 2 Codes)</button>
+<button class="link diagBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-Gauge"></use></svg>Verbindungstest</button>
+<ol class="steps2 diagOut" hidden></ol>
 <p class="footnote" id="pairNote">Öffne dieselbe HTML auf beiden Geräten im selben WLAN. Zeig den Code nur deiner Gruppe.</p>
 </section>
 </div></dialog>
@@ -3542,7 +3565,7 @@ function makeTeam(){
   let now=Date.now();
   if(!force&&now-lastSent<850)return;
   lastSent=now;
-  if(upstream){if(now-upstream.last>25000){leave();return}send(upstream,{k:'stat',v:localInfo()});return}
+  if(upstream){if(now-upstream.last>25000){leave();return}if(upstream.relay&&now-(upstream.lastStat||0)<1600)return;upstream.lastStat=now;send(upstream,{k:'stat',v:localInfo()});return}
   for(let [id,r] of [...peers])if(now-r.last>25000)remove(id,true);
   if(peers.size){
    const b=snapshot();
@@ -3738,7 +3761,7 @@ function joinBase(){
 }
 // ───────── Relay über MQTT (WebSocket): funktioniert in jedem Netz, auch wenn WebRTC blockiert is ─────────
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
-function brokerList(){try{const o=localStorage.getItem('OrbitMine.2.relay');if(o&&/^wss?:\/\//.test(o))return [o]}catch{}return BROKERS}
+function brokerList(){try{const o=localStorage.getItem('OrbitMine.2.relay');if(o&&/^wss?:\/\//.test(o))return o.split(',')}catch{}return BROKERS}
 const te=new TextEncoder(),td=new TextDecoder();
 function mqttLen(n){const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b)}while(n>0);return o}
 function mqttStr(s){const b=te.encode(s);return [b.length>>8,b.length&255,...b]}
@@ -3788,43 +3811,56 @@ function relayChannel(sendFn,closeFn){
   onopen:null,onmessage:null,onclose:null,onerror:null};
  return a;
 }
-// Hauptgerät: hört auf seinem Relay-Thema und legt pro Gast an Kanal an.
-let hostRelay=null;const relayGuests=new Map();
+// Hauptgerät: hört gleichzeitig auf ALLEN Relays; pro Gast a Kanal auf dem Relay, über des er kommt.
+let hostRelays=[];const relayGuests=new Map();
+const hostRelay={open:()=>hostRelays.some(c=>c.open()),close:()=>hostRelays.forEach(c=>c.close())};
 async function startHostRelay(hostId){
- if(hostRelay?.open())return hostRelay;
- const top='orbitmine/'+hostId;
- hostRelay=await relayOpen((topic,str)=>{
-  if(topic!==top+'/h'||str.length>16000)return;
-  let m;try{m=JSON.parse(str)}catch{return}
-  if(!m||typeof m.g!=='string'||!/^[0-9a-f]{12}$/.test(m.g))return;
-  let ch=relayGuests.get(m.g);
-  if(m.c==='close'){if(ch){relayGuests.delete(m.g);ch.state='closed';ch.onclose?.()}return}
-  if(!ch){
-   if(team.isGuest()||team.isBridge||team.size()>=11||relayGuests.size>24)return;
-   ch=relayChannel(s=>hostRelay?.pub(top+'/g/'+m.g,s),()=>{relayGuests.delete(m.g);hostRelay?.pub(top+'/g/'+m.g,JSON.stringify({k:'bye'}))});
-   relayGuests.set(m.g,ch);
-   const rec=peerRec(true,hostToken,ch);rec.relay=true;
-  }
-  if(typeof m.d==='string')ch.onmessage?.({data:m.d});
- });
- hostRelay.sub(top+'/h');
- hostRelay.onclose=()=>{hostRelay=null;setTimeout(()=>{if(hostPeer&&!hostPeer.destroyed)startHostRelay(hostId).catch(()=>{})},3000)};
- return hostRelay;
+ const top='orbitmine/'+hostId,list=brokerList();
+ const have=new Set(hostRelays.filter(c=>c.open()).map(c=>c.url));
+ await Promise.allSettled(list.filter(u=>!have.has(u)).map(async u=>{
+  let c;
+  c=await mqttConnect(u,(topic,str)=>{
+   if(topic!==top+'/h'||str.length>16000)return;
+   let m;try{m=JSON.parse(str)}catch{return}
+   if(!m||typeof m.g!=='string'||!/^[0-9a-f]{12}$/.test(m.g))return;
+   if(m.c==='ping'){c.pub(top+'/g/'+m.g,JSON.stringify({k:'pong'}));return}
+   let ch=relayGuests.get(m.g);
+   if(m.c==='close'){if(ch){relayGuests.delete(m.g);ch.state='closed';ch.onclose?.()}return}
+   if(!ch){
+    if(team.isGuest()||team.isBridge||team.size()>=11||relayGuests.size>24)return;
+    ch=relayChannel(s2=>c.pub(top+'/g/'+m.g,s2),()=>{relayGuests.delete(m.g);c.pub(top+'/g/'+m.g,JSON.stringify({k:'bye'}))});
+    relayGuests.set(m.g,ch);
+    const rec=peerRec(true,hostToken,ch);rec.relay=true;
+   }
+   if(typeof m.d==='string')ch.onmessage?.({data:m.d});
+  });
+  c.index=list.indexOf(u);c.sub(top+'/h');hostRelays.push(c);
+  c.onclose=()=>{hostRelays=hostRelays.filter(x=>x!==c);setTimeout(()=>{if(hostId)startHostRelay(hostId).catch(()=>{})},4000)};
+ }));
+ if(!hostRelays.length)throw Error('Ka Relay erreichbar');
+ return hostRelays[0];
 }
 // Gast: verbindet über Relay mit dem Hauptgerät.
 async function joinRelay(j,step){
- const gid=uuid().slice(0,12),top='orbitmine/'+j.host;
- let ch=null;
- const c=await relayOpen((topic,str)=>{if(topic===top+'/g/'+gid&&ch&&str.length<16000)ch.onmessage?.({data:str})},j.b);
- step('relay','ok','Relay verbunden ('+new URL(c.url).hostname+')');
- c.sub(top+'/g/'+gid);
- await new Promise(r=>setTimeout(r,300));
- ch=relayChannel(s=>c.pub(top+'/h',JSON.stringify({g:gid,d:s})),()=>{c.pub(top+'/h',JSON.stringify({g:gid,c:'close'}));setTimeout(()=>c.close(),300)});
- c.onclose=()=>{if(ch.state!=='closed'){ch.state='closed';ch.onclose?.()}};
- const rec=peerRec(false,j.token,ch);rec.relay=true;pending=rec;
- return rec;
+ const list=brokerList(),order=[...new Set([j.b,...list.keys()].filter(i=>i!=null&&list[i]))];
+ for(const bi of order){
+  const host=new URL(list[bi]).hostname,gid=uuid().slice(0,12),top='orbitmine/'+j.host;
+  step('relay','run','Relay '+host+' …');
+  let ch=null,pong=false,c;
+  try{c=await mqttConnect(list[bi],(topic,str)=>{if(topic!==top+'/g/'+gid||str.length>16000)return;if(str.includes('"pong"')){pong=true;return}ch?.onmessage?.({data:str})})}
+  catch{step('relay','bad','Relay '+host+' blockiert');await new Promise(r=>setTimeout(r,400));continue}
+  c.sub(top+'/g/'+gid);await new Promise(r=>setTimeout(r,350));
+  // Erst fragen, ob des Hauptgerät auf dem Relay is.
+  for(let k=0;k<12&&!pong;k++){if(k%3===0)c.pub(top+'/h',JSON.stringify({g:gid,c:'ping'}));await new Promise(r=>setTimeout(r,500))}
+  if(!pong){step('relay','bad','Relay '+host+': Hauptgerät nit da');c.close();continue}
+  step('relay','ok','Relay '+host+' · Hauptgerät gefunden');
+  ch=relayChannel(s=>c.pub(top+'/h',JSON.stringify({g:gid,d:s})),()=>{c.pub(top+'/h',JSON.stringify({g:gid,c:'close'}));setTimeout(()=>c.close(),300)});
+  c.onclose=()=>{if(ch.state!=='closed'){ch.state='closed';ch.onclose?.()}};
+  const rec=peerRec(false,j.token,ch);rec.relay=true;pending=rec;
+  return rec;
+ }
+ throw Error('Hauptgerät auf ka Relay erreichbar');
 }
-
 function parseJoin(s){
  const m=String(s).match(/#t=(orbitmine-[0-9a-f]{16})\.([0-9a-f]{16})(?:\.b(\d))?$/);
  return m?{host:m[1],token:m[2],b:m[3]!=null?+m[3]:null}:null;
@@ -3860,9 +3896,9 @@ async function startHostPeer(){
   hostPeer=p;
  }).catch(()=>{}));
  else if(hostPeer.disconnected)try{hostPeer.reconnect()}catch{}
- if(!hostRelay?.open())tasks.push(startHostRelay(hostId).then(c=>{hostRelayIdx=c.index}).catch(()=>{}));
+ if(!hostRelay.open())tasks.push(startHostRelay(hostId).then(c=>{hostRelayIdx=c.index}).catch(()=>{}));
  await Promise.all(tasks);
- if(!(hostPeer&&!hostPeer.destroyed)&&!hostRelay?.open())throw Error('Ka Internet-Vermittlung erreichbar');
+ if(!(hostPeer&&!hostPeer.destroyed)&&!hostRelay.open())throw Error('Ka Internet-Vermittlung erreichbar');
  return {id:hostId};
 }
 function joinLink(base){return base+'#t='+hostId+'.'+hostToken+(hostRelayIdx!=null?'.b'+hostRelayIdx:'')}
@@ -3935,11 +3971,11 @@ async function doJoin(){
  try{
   const rec=await joinRelay(j,step);
   step('host','run','Wart auf des Hauptgerät …');
-  if(await waitReady(rec,12000)){step('relay','ok','Verbunden über Relay');return}
+  if(await waitReady(rec,12000)){return}
   rec.destroy();step('relay','bad','Relay ok, aber ka Antwort');
   step('host','bad','Hauptgerät antwortet nit');
   lobbyFail('Des Hauptgerät antwortet nit. Is die App dort offen und im Vordergrund, und is es dieselbe Einladung? Notfalls am Hauptgerät an neuen QR-Code zeigen lassen.');
- }catch(e){step('relay','bad','Relay nit erreichbar');lobbyFail('Ka Verbindung möglich. Is am Handy Internet da? Probier’s gleich nochmal.')}
+ }catch(e){step('host','bad','Hauptgerät nit gefunden');lobbyFail('Des Hauptgerät war auf kam Weg erreichbar. Is am Hauptgerät die App offen, im Vordergrund und zeigt grad den QR-Code? Tipp unten auf „Verbindungstest“ und schick mir an Screenshot.')}
 }
 $('lobbyJoin').onclick=async()=>{
  const nm=safeName($('lobbyName').value);if(nm)prefs.name=nm;prefs.remote=$('lobbyRemote').checked;write('options',prefs);
@@ -3949,6 +3985,19 @@ $('lobbyJoin').onclick=async()=>{
  doJoin();
 };
 
+// Verbindungstest: prüft jeden Weg einzeln.
+async function diagnose(box){
+ box.hidden=false;
+ const rows=[['net','Internet'],['peer','PeerJS laden'],['sig','PeerJS-Vermittlung'],...brokerList().map((u,i)=>['b'+i,'Relay '+new URL(u).hostname])];
+ box.innerHTML=rows.map(([k,t])=>'<li data-d="'+k+'" class="run"><i></i><span>'+t+'</span></li>').join('')+'<li data-d="ver" class="ok"><i></i><span>Version 12 · '+(location.protocol==='https:'?'online ('+location.host+')':location.protocol==='file:'?'Datei (ohne Link-Beitritt)':location.host)+'</span></li>';
+ const set=(k,ok,t)=>{const li=box.querySelector('[data-d="'+k+'"]');li.className=ok?'ok':'bad';if(t)li.querySelector('span').textContent=t};
+ set('net',navigator.onLine,navigator.onLine?'Internet da':'Ka Internet');
+ const t0=performance.now();
+ const pj=loadPeerJS().then(()=>{set('peer',true,'PeerJS geladen');return openPeer().then(p=>{set('sig',true,'PeerJS-Vermittlung ok ('+Math.round(performance.now()-t0)+' ms)');try{p.destroy()}catch{}}).catch(e=>set('sig',false,'PeerJS-Vermittlung blockiert'+(e?.type?' ('+e.type+')':'')))}).catch(()=>{set('peer',false,'PeerJS lädt nit');set('sig',false,'PeerJS-Vermittlung nit getestet')});
+ const rs=brokerList().map((u,i)=>{const t=performance.now();return mqttConnect(u,()=>{}).then(c=>{set('b'+i,true,'Relay '+new URL(u).hostname+' ok ('+Math.round(performance.now()-t)+' ms)');c.close()}).catch(()=>set('b'+i,false,'Relay '+new URL(u).hostname+' blockiert'))});
+ await Promise.allSettled([pj,...rs]);
+}
+many('.diagBtn').forEach(b=>b.onclick=()=>diagnose(b.nextElementSibling));
 $('lobbyStart').onclick=()=>{if(run){manualStop=Date.now();stop('Gestoppt.')}else start();renderLobby()};
 $('lobbyClose').onclick=closeBox;
 $('lanBtn').onclick=()=>{lanOnly=true;$('shareRow').hidden=true;pairStart()};
@@ -3964,7 +4013,7 @@ $('saveUrl').onclick=()=>{
  if(!/^https:\/\/[^\s]{4,200}$/.test(v)){toast('Die Adresse muss mit https:// anfangen.');return}
  prefs.url=v;write('options',prefs);toast('Adresse gespeichert.');pairStart();
 };
-window.addEventListener('pagehide',()=>{try{hostPeer?.destroy();guestPeer?.destroy();hostRelay?.close()}catch{}});
+window.addEventListener('pagehide',()=>{try{hostPeer?.destroy();guestPeer?.destroy();hostRelay.close()}catch{}});
 
 // Kamera und Bild bleiben im Browser. Der lokale Leser kennt auch die hier erzeugten QR-Codes.
 let nativeScanner;
